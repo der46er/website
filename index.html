@@ -68,13 +68,28 @@
         .animate-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .glass-box {
-            background: rgba(18, 18, 18, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-        }
+        @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+
+        /* Crop-frame cards: --c is the subpage's own accent colour */
+        .card { --m: rgba(255,255,255,.45); position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 24px; min-height: 160px; overflow: hidden; color: #fff; text-decoration: none;
+            background: rgba(10,11,14,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.06); border-radius: 4px;
+            transition: background-color .2s ease; }
+        .card:hover { --m: var(--c); background: rgba(12,13,17,.88); }
+        .card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat;
+            background-image: linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m));
+            background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+            background-size: 16px 1px, 1px 16px, 16px 1px, 1px 16px, 16px 1px, 1px 16px, 16px 1px, 1px 16px; }
+        .card .bottom { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        .card h2 { font-size: clamp(14px, 1.3vw, 19px); line-height: 1.2; margin: 0 0 6px; text-transform: uppercase; overflow-wrap: anywhere; }
+        .card p { font-size: 14px; line-height: 1.4; color: #a1a1aa; margin: 0; }
+        .card .route { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; color: #71717a; }
+        .card .big { position: absolute; right: 20px; top: 8px; font-size: 88px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); transition: -webkit-text-stroke-color .2s ease; pointer-events: none; }
+        .card:hover .big { -webkit-text-stroke-color: var(--c); }
+        .card .go { color: #52525b; flex-shrink: 0; transition: color .2s ease, transform .2s ease; }
+        .card:hover .go { color: #fff; transform: translate(2px, -2px); }
+        .card .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+        @media (min-width: 1024px) { .card { min-height: 176px; } }
     </style>
 </head>
 
@@ -127,73 +142,14 @@
 
         const arrowUpRight = '<line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline>';
 
+        // c = the subpage's own accent colour (each subpage is themed in it)
         const cardData = [
-            { 
-                id: 'projects', 
-                href: "https://thataustrianone.eu/projects/", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-6 min-h-[145px] lg:min-h-[175px]",
-                iconClass: "text-zinc-300 bg-zinc-300/10",
-                hoverBorder: "hover:border-zinc-300/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(212,212,216,0.4)]",
-                icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-                arrowIcon: arrowUpRight
-            },
-            { 
-                id: 'shop', 
-                href: "https://thataustrianone.eu/shop/", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-6 min-h-[145px] lg:min-h-[175px]",
-                iconClass: "text-orange-500 bg-orange-500/10",
-                hoverBorder: "hover:border-orange-500/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(249,115,22,0.4)]",
-                icon: '<path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>',
-                arrowIcon: arrowUpRight
-            },
-            { 
-                id: 'products', 
-                href: "https://thataustrianone.eu/products/", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-4 min-h-[145px] lg:min-h-[175px]",
-                iconClass: "text-emerald-500 bg-emerald-500/10",
-                hoverBorder: "hover:border-emerald-500/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(168,85,247,0.4)]",
-                icon: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
-                arrowIcon: arrowUpRight
-            },
-            { 
-                id: 'tutorials', 
-                href: "https://thataustrianone.eu/tutorials/", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-4 min-h-[145px] lg:min-h-[175px]",
-                iconClass: "text-purple-500 bg-purple-500/10",
-                hoverBorder: "hover:border-purple-500/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(168,85,247,0.4)]",
-                icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-                arrowIcon: arrowUpRight
-            },
-            { 
-                id: 'about', 
-                href: "https://thataustrianone.eu/about-me/", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-4 min-h-[145px] lg:min-h-[175px]",
-                iconClass: "text-blue-500 bg-blue-500/10",
-                hoverBorder: "hover:border-blue-500/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.4)]",
-                icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-                arrowIcon: arrowUpRight
-            },
-            { 
-                id: 'socials', 
-                href: "https://thataustrianone.eu/socials", 
-                isExternal: false,
-                gridClass: "col-span-1 md:col-span-12 min-h-[135px] lg:min-h-[160px]",
-                iconClass: "text-red-500 bg-red-500/10",
-                hoverBorder: "hover:border-red-500/80",
-                hoverShadow: "hover:shadow-[0_0_50px_-5px_rgba(239,68,68,0.4)]",
-                icon: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
-                arrowIcon: arrowUpRight
-            }
+            { id: 'projects',  route: '/projects',  href: "https://thataustrianone.eu/projects/",  gridClass: "md:col-span-6",  c: '#d4d4d8' },
+            { id: 'shop',      route: '/shop',      href: "https://thataustrianone.eu/shop/",      gridClass: "md:col-span-6",  c: '#f97316' },
+            { id: 'products',  route: '/products',  href: "https://thataustrianone.eu/products/",  gridClass: "md:col-span-4",  c: '#10b981' },
+            { id: 'tutorials', route: '/tutorials', href: "https://thataustrianone.eu/tutorials/", gridClass: "md:col-span-4",  c: '#a855f7' },
+            { id: 'about',     route: '/about-me',  href: "https://thataustrianone.eu/about-me/",  gridClass: "md:col-span-4",  c: '#3b82f6' },
+            { id: 'socials',   route: '/socials',   href: "https://thataustrianone.eu/socials",    gridClass: "md:col-span-12", c: '#ef4444' }
         ];
 
         const translations = {
@@ -235,23 +191,16 @@
 
         function initGrid() {
             const grid = document.getElementById('bento-grid');
-            grid.innerHTML = cardData.map(c => `
-                <a href="${c.href}" target="${c.isExternal ? '_blank' : '_self'}" class="group relative glass-box rounded-[1.2rem] transition-all duration-300 ${c.hoverBorder} ${c.hoverShadow} active:scale-[0.99] ${c.gridClass} p-5 lg:p-6 flex flex-col justify-between overflow-hidden">
-                    <div class="flex items-start justify-start w-full">
-                        <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:-translate-y-1 ${c.iconClass} z-10">
-                            <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${c.icon}</svg>
+            grid.innerHTML = cardData.map((c, i) => `
+                <a href="${c.href}" class="card col-span-1 ${c.gridClass}" style="--c:${c.c}">
+                    <span class="big font-display" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="route">${c.route}</span>
+                    <div class="bottom">
+                        <div class="min-w-0">
+                            <h2 id="card-title-${c.id}" class="font-display"></h2>
+                            <p id="card-desc-${c.id}"></p>
                         </div>
-                    </div>
-                    
-                    <div class="z-10 mt-auto pt-6 flex items-end justify-between w-full">
-                        <div class="flex flex-col justify-end min-w-0 pr-4">
-                            <h2 id="card-title-${c.id}" class="font-display text-sm sm:text-base md:text-lg text-white tracking-normal uppercase leading-tight mb-2 group-hover:text-white transition-colors line-clamp-2 break-words pr-2"></h2>
-                            <p id="card-desc-${c.id}" class="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-widest truncate pr-2"></p>
-                        </div>
-                        
-                        <div class="text-zinc-700 group-hover:text-white transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0 pb-0.5">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${c.arrowIcon}</svg>
-                        </div>
+                        <span class="go"><svg viewBox="0 0 24 24">${arrowUpRight}</svg></span>
                     </div>
                 </a>
             `).join('');
