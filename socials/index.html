@@ -178,13 +178,8 @@ document.addEventListener('visibilitychange', () => {
     old.close();
 });
 
-// on txao.eu the page wears the TXAO logo
-if (/(^|\.)txao\.eu$/.test(location.hostname)) {
-    document.querySelector('link[rel="icon"]').href = '/assets/txao-favicon-512.png';
-    document.querySelectorAll('#links .i').forEach(icon => {
-        if (icon.style.getPropertyValue('--i').includes('favicon.png')) icon.style.setProperty('--i', 'url(/assets/txao-mark.png)');
-    });
-}
+// on txao.eu the tab icon is the TXAO logo
+if (/(^|\.)txao\.eu$/.test(location.hostname)) document.querySelector('link[rel="icon"]').href = '/assets/txao-favicon-512.png';
 
 // analytics only after a yes, same stored choice as the About page
 function analytics() {
