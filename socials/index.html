@@ -138,7 +138,7 @@ const links = [
 // all values above are our own constants, nothing from outside goes into this markup
 const notes = { invite: 'server invite', support: 'support me' };
 document.getElementById('links').innerHTML = links.map(([name, slug, colour, handle, url]) => {
-    const icon = slug === 'z3ro' ? 'url(https://thataustrianone.eu/assets/pr0jectz3ro-mark.png)' : slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(https://thataustrianone.eu/assets/favicon.png)';
+    const icon = slug === 'z3ro' ? 'url(https://thataustrianone.eu/assets/pr0jectz3ro-mark.png?v=2)' : slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(https://thataustrianone.eu/assets/favicon.png)';
     return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" style="--c:${colour}"><span class="i" style="--i:${icon}" aria-hidden="true"></span><b>${name}</b><small>${notes[handle] || handle}</small></a></li>`;
 }).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
