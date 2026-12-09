@@ -80,13 +80,12 @@
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-    <link rel="preconnect" href="https://wsrv.nl" crossorigin>
     <link rel="preconnect" href="https://api.lanyard.rest" crossorigin>
-    <link rel="dns-prefetch" href="https://api.open-meteo.com">
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
+        @font-face { font-family: 'Orbitron'; src: url('/assets/fonts/Orbitron-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
         @font-face { font-family: 'Syncopate'; src: url('/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
         .font-display { font-family: 'Syncopate', 'Lato', system-ui, sans-serif; font-weight: 700; font-style: normal; }
 
@@ -172,41 +171,24 @@
             position: relative;
         }
 
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100lvh;
-            background-image: url("/assets/backgrounds/waves-blue-black.small.webp");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            filter: blur(8px);
-            transform: scale(1.05) translateZ(0);
-            will-change: transform;
-            opacity: 1;
-            z-index: -2;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100lvh;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
-            pointer-events: none;
-            transform: translateZ(0);
-            z-index: -1;
-        }
-        
         .animate-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* used by the flower garden (/assets/garden.js) */
+        @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+        /* see-through boxes, so the flowers show behind them */
+        /* frosted glass: heavy blur turns the flowers behind into soft colour, so text stays readable */
+        body main .glass-box { background: rgba(22,24,30,.5); -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+            border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 32px rgba(0,0,0,.35); }
+        /* tiles inside a box sit on the frost already: a light tint, no second blur */
+        body main .glass-box .glass-box { background: rgba(255,255,255,.05); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: rgba(255,255,255,.08); }
+        /* a faint dim behind the title, edges faded so no box is visible */
+        #hero-title { width: fit-content; margin-inline: auto; padding: 0 .15em; background: rgba(11,12,15,.4); box-shadow: 0 0 24px 14px rgba(11,12,15,.4); border-radius: 1rem; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+        /* one short fade on load. It sits on the boxes themselves: on a parent it would stop the blur */
+        @keyframes pageIn { from { opacity: 0; } }
+        main h1, main .glass-box:not(.glass-box .glass-box) { animation: pageIn .5s ease-out both; }
+        @media (prefers-reduced-motion: reduce) { main h1, main .glass-box { animation: none; } }
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body main .glass-box { background: rgba(14,15,18,.92); } }
 
         .glass-box {
             background: rgba(18, 18, 18, 0.88);
@@ -224,64 +206,143 @@
             animation: vinyl-spin 8s linear infinite;
         }
 
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        .shimmer-loader {
-            position: relative;
-            overflow: hidden;
-            background-color: rgba(255, 255, 255, 0.04);
-        }
-        .shimmer-loader::after {
-            position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
-            transform: translateX(-100%);
-            background-image: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0,
-                rgba(255, 255, 255, 0.06) 20%,
-                rgba(255, 255, 255, 0.12) 60%,
-                rgba(255, 255, 255, 0.0)
-            );
-            animation: shimmer 1.6s infinite;
-            content: '';
-        }
 
         .custom-scroll::-webkit-scrollbar { width: 5px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
     </style>
+<style>
+    body main #one-box .part { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body main #one-box > #hero-title { margin: 0 0 0 auto; padding: 1.25rem 1.5rem 0; background: none; box-shadow: none; text-shadow: none; }
+    #profile-card > div:last-of-type > div:first-child { display: none; }
+    /* header as sketched: title top right, widget under it, big photo with info, name and bio beside it */
+    @media (min-width: 1280px) {
+        body main #one-box { position: relative; }
+        body main #one-box > #hero-title { position: absolute; z-index: 1; top: 18px; right: 22px; margin: 0; padding: 0; }
+        body main #one-box #profile-card { align-items: flex-start; gap: 12px; padding: 42px 36px 20px; }
+        #profile-card > div:first-of-type { width: 160px; height: 160px; }
+        #profile-card > div:last-of-type { padding: 38px 0 0; justify-content: flex-start; }
+        #profile-card h2 { font-size: 2rem; margin: 0 0 12px; }
+        #profile-bio { max-width: 555px; }
+        body main #one-box #profile-card > #clock { top: 90px; right: 22px; }
+    }
+    #term, #term input { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    div:has(> #stack-heading) { display: none; }
+    #term-tabs button { font-family: 'Syncopate', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 10px; padding: .45rem .7rem; color: #71717a; transition: color .15s; }
+    #term-tabs button:hover { color: #fff; }
+    #term-tabs button[aria-pressed="true"] { color: #fff; }
+    #term > div:nth-child(2) { padding-top: calc(.5rem + 1.3px); padding-bottom: calc(.5rem - 1.3px); }
+    #term-out { height: 22rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding: 0 3.5rem 0 0; }
+    #term-art { order: 1; flex: none; display: grid; margin-left: auto; font-size: 18px; line-height: 18px; }
+    #term-list { min-width: 0; }
+    /* game messages: name on its own line, short even lines underneath */
+    #term-list.bk-chat { row-gap: .9rem; line-height: 1.7; padding-top: .75rem; }
+    #term-list.bk-chat > div > span { display: block; max-width: 34rem; text-wrap: balance; }
+    .bk-spark { font-style: normal; color: #f97316; animation: bk-twinkle 2s steps(4) infinite; }
+    @keyframes bk-twinkle { 50% { opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) { .bk-spark { animation: none; } }
+    /* answers show up once the message has been typed */
+    #term-list.bk-typing > a, #term-list.bk-typing > div:has(> button) { visibility: hidden; }
+    #term { position: relative; isolation: isolate; }
+    /* drawn at quarter size and scaled up, so the blur stays cheap */
+    #term-glow { position: absolute; left: 0; top: 0; width: 25%; height: 25%; transform: scale(4); transform-origin: 0 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s; }
+    #term-glow img { position: absolute; max-width: none; aspect-ratio: 1; object-fit: cover; filter: saturate(1.2) brightness(.5) blur(20px); animation: term-spin 45s linear infinite paused; }
+    #term-glow img:nth-child(1) { width: 140%; left: -20%; top: -150%; animation: none; }
+    #term-glow img:nth-child(2) { width: 90%; left: -35%; top: -60%; }
+    #term-glow img:nth-child(3) { width: 90%; right: -35%; bottom: -90%; animation-direction: reverse; }
+    #term:has(.music-colour) #term-glow { opacity: 1; }
+    #term:has(.music-colour) #term-glow img { animation-play-state: running; }
+    @keyframes term-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #term-glow img { animation: none !important; } }
+    /* the typing line gets a strip of its own, same height as before */
+    #term-form { margin: -.5rem -1.25rem -1rem; padding: .5rem 1.25rem 1rem; }
+    /* over album colours the title bar is blurred and darkened, so its text always reads */
+    #term:has(.music-colour) > div:nth-child(2) { background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+    #term:has(.music-colour) #term-tabs button:not([aria-pressed="true"]):not(:hover) { color: rgba(255,255,255,.45); }
+    #term:has([data-music]) #term-form { visibility: hidden; }   /* no typing line on the Music tab */
+    #term pre { grid-area: 1 / 1; margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    #term-list { flex: 1; align-self: flex-start; display: grid; align-content: start; column-gap: 2rem; padding-top: .25rem; font-size: 15px; line-height: 1.6rem; }
+</style>
+    <style>
+    /* no text highlighting while clicking around; typing fields still work normally */
+    body { -webkit-user-select: none; user-select: none; }
+    input, textarea { -webkit-user-select: text; user-select: text; }
+    /* the gallery: polaroids lying next to each other */
+    #gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem .5rem; padding: .75rem 0; }
+    .polaroid { width: 17rem; max-width: 100%; padding: .45rem .45rem 2.1rem; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.78); border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.3); transform: rotate(var(--turn)) translateY(var(--drop)); transition: transform .25s ease, opacity .6s ease; opacity: 0; }
+    .polaroid.in { opacity: 1; }   /* fades in once its picture is there */
+    .polaroid.tall { width: 13.5rem; }
+    .polaroid.tall img { aspect-ratio: auto 2 / 3; }
+    .polaroid img { display: block; width: 100%; border-radius: 4px; aspect-ratio: auto 7 / 6; background: #1c1c1f; }
+    .polaroid:hover, .polaroid:focus-visible { transform: scale(1.05); position: relative; z-index: 1; }
+    /* opened: fixed columns, so 30 photos always end on a full row (30 splits by 2, 3 and 5) */
+    #gallery-grid.open { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); justify-content: center; justify-items: center; }
+    @media (min-width: 640px) { #gallery-grid.open { grid-template-columns: repeat(3, minmax(0, 17rem)); } }
+    @media (min-width: 1024px) { #gallery-grid.open { grid-template-columns: repeat(5, minmax(0, 17rem)); } }
+    #gallery-grid.open .polaroid { width: 100%; }
+    #gallery-grid.open .polaroid.tall { width: 82%; }
+    @media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }
+    /* ---- phones ---- */
+    @media (max-width: 767px) {
+        #term { margin-inline: -.75rem; --art-h: 11rem; }
+        #term > div:nth-child(2) { flex-wrap: wrap; padding: .7rem .75rem .2rem; row-gap: .35rem; }
+        #term-tabs { width: 100%; margin-left: 0; justify-content: space-between; gap: 0; }
+        #term-tabs button { font-size: 8.5px; padding: .55rem 0; }
+        #term-body { padding: .75rem; }
+        #term-form { margin: -.5rem -.75rem -.75rem; padding: .5rem .75rem .75rem; }
+        #term-out { height: 24rem; overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: .75rem; padding: 0; }
+        #term-art { order: -1; margin: 0 auto; flex: none; }
+        #term-list { flex: none; align-self: stretch; font-size: 12px !important; line-height: 1.35rem; padding-top: 0; }
+        #term-list.bk-chat { row-gap: .5rem; line-height: 1.5; padding-top: 0; }
+        #term-list[style*="repeat(3"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: .75rem; }
+        #term-in { font-size: 16px; }   /* smaller makes iPhones zoom in */
+        #term-in::placeholder { font-size: 12px; }
+        /* the terminal is tall and narrow here, so the colour blobs are sized to cover that */
+        #term-glow img:nth-child(1) { width: 260%; left: -80%; top: 0; }
+        #term-glow img:nth-child(2) { width: 160%; left: -60%; top: -5%; }
+        #term-glow img:nth-child(3) { width: 160%; right: -60%; bottom: -5%; }
+    }
+    /* top of the page on a phone: title and time centred, big picture with name and icons beside it, bio below */
+    @media (max-width: 639px) {
+        body main #one-box > #hero-title { margin: 0 auto; padding: 1.25rem .5rem 0; text-align: center; }
+        body main #one-box #profile-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; row-gap: 0; align-items: center; padding: .25rem 1.25rem 1.25rem; }
+        body main #one-box #profile-card > #clock { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin-bottom: 1.25rem; }
+        #profile-card > div:first-of-type { grid-column: 1; grid-row: 2 / 4; width: 7.5rem; height: 7.5rem; }
+        #profile-card > div:last-of-type { display: contents; }
+        #profile-card h2 { grid-column: 2; grid-row: 2; align-self: end; margin: 0 0 .5rem; font-size: 1.75rem; }
+        #social-row { grid-column: 2; grid-row: 3; align-self: start; gap: 0; margin: 0 0 0 -4px; }
+        #social-row a { width: 1.65rem; flex: none; }
+        #profile-bio { grid-column: 1 / -1; grid-row: 4; margin-top: 1.1rem; font-size: .875rem; }
+    }
+    @media (max-width: 639px) {
+        #gallery-grid, #gallery-grid.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 1rem .6rem; }
+        #gallery-grid .polaroid { width: 100%; padding: .3rem .3rem 1.2rem; }
+        #gallery-grid .polaroid.tall { width: 84%; }
+    }
+    /* no mouse, no hover: say where the footer link goes */
+    @media (hover: none) {
+        footer .done > span { grid-area: auto; opacity: 1; }
+        footer .done > span:last-child { margin-top: .5rem; font-size: 11px; color: #a1a1aa; }
+    }
+    </style>
 </head>
 
 <body class="flex flex-col min-h-screen w-full overflow-x-hidden selection:bg-blue-500/20 relative">
 
-    <a href="https://thataustrianone.eu" aria-label="Back to home" class="fixed top-4 left-4 sm:top-6 sm:left-6 z-[100] w-10 h-10 rounded-xl glass-box hover:border-zinc-300/80 hover:shadow-[0_0_25px_rgba(212,212,216,0.3)] text-zinc-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-x-0.5 transition-transform duration-200">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-    </a>
 
-    <main class="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 w-full flex-grow flex flex-col justify-start pt-10 md:pt-8 pb-12">
+    <main class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 w-full flex-grow flex flex-col justify-start pt-3 sm:pt-4 pb-6">
         
-        <div class="w-full text-center shrink-0 mb-8 animate-in" style="animation-delay: 0.1s; opacity: 0;">
-            <h1 id="hero-title" class="text-3xl sm:text-5xl md:text-6xl font-display uppercase text-white mb-6 leading-tight tracking-normal">
+        <div id="one-box" class="glass-box rounded-[1.5rem]">
+            <h1 id="hero-title" class="text-[clamp(2.5rem,11vw,3rem)] sm:text-5xl md:text-6xl font-display uppercase text-white leading-tight tracking-normal whitespace-nowrap">
                 About Me
             </h1>
+            <div>
 
-            <div class="w-full glass-box rounded-[1.2rem] p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-left transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)] relative">
+            <div id="profile-card" class="w-full glass-box part rounded-[1.2rem] p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-left transition-all duration-300 relative">
                 
-                <a href="https://open-meteo.com/en/docs#latitude=48.3064&longitude=14.2858" target="_blank" title="Powered by Open-Meteo" class="sm:absolute sm:top-6 sm:right-6 self-start sm:self-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-blue-500/50 hover:bg-white/[0.08] backdrop-blur-md text-[11px] font-bold text-zinc-300 transition-all duration-200 group">
-                    <span class="flex h-2 w-2 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-                    </span>
-                    <span id="live-time">Linz, AT</span>
-                    <span class="text-zinc-600">•</span>
-                    <span id="live-weather" class="group-hover:text-blue-400 transition-colors">--°C</span>
-                    <svg class="w-3 h-3 text-zinc-500 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
+                <button type="button" id="clock" class="group sm:absolute sm:top-6 sm:right-6 self-start sm:self-auto z-20 text-white whitespace-nowrap">
+                    <span id="clock-text" aria-live="polite" class="block text-right">--:--</span>
+                </button>
 
                 <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden shrink-0 border border-white/10 bg-black/40 shadow-inner">
                     <img src="/assets/pfps/second-pfp-03102026.webp" alt="Profile" class="w-full h-full object-cover" onerror="this.src='/assets/favicon.png'" />
@@ -298,167 +359,77 @@
                     <h2 class="text-xl sm:text-2xl font-display uppercase text-white leading-tight mb-2.5 pt-0.5 tracking-normal">Nick</h2>
                     <p id="profile-bio" class="text-zinc-300 text-xs sm:text-sm font-medium leading-relaxed max-w-4xl">
                     </p>
+                    <div id="social-row" class="flex items-center gap-2 mt-3 -ml-[5px]">
+                        <a href="https://discord.gg/jTFfFD823J" target="_blank" rel="noopener" aria-label="Discord" class="w-7 h-7 flex items-center justify-center text-zinc-400 transition-colors hover:text-[#5865F2]"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+                        <a href="https://youtube.com/@der_46er" target="_blank" rel="noopener" aria-label="YouTube" class="w-7 h-7 flex items-center justify-center text-zinc-400 transition-colors hover:text-[#FF0000]"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                        <a href="https://twitter.com/der_46er" target="_blank" rel="noopener" aria-label="X" class="w-7 h-7 flex items-center justify-center text-zinc-400 transition-colors hover:text-[#ffffff]"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="https://t.me/der_46er" target="_blank" rel="noopener" aria-label="Telegram" class="w-7 h-7 flex items-center justify-center text-zinc-400 transition-colors hover:text-[#229ED9]"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="4.4 5.4 14.2 14.2"><path d="M17.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.987z"/></svg></a>
+                        <a href="mailto:nick@txao.eu" aria-label="Email nick@txao.eu" class="w-7 h-7 flex items-center justify-center text-zinc-400 transition-colors hover:text-[#8b6cff]"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="m15.24 8.998 3.656-3.073v15.81H2.482C1.11 21.735 0 20.609 0 19.223V6.944l7.58 6.38a2.186 2.186 0 0 0 2.871-.042l4.792-4.284h-.003zm-5.456 3.538 1.809-1.616a2.438 2.438 0 0 1-1.178-.533L.905 2.395A.552.552 0 0 0 0 2.826v2.811l8.226 6.923a1.186 1.186 0 0 0 1.558-.024zM23.871 2.463a.551.551 0 0 0-.776-.068l-3.199 2.688v16.653h1.623c1.371 0 2.481-1.127 2.481-2.513V2.824a.551.551 0 0 0-.129-.36z"/></svg></a>
+                        <a href="https://thataustrianone.eu/socials" aria-label="All socials" class="w-7 h-7 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><svg class="w-[18px] h-[18px] fill-current" aria-hidden="true" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="20" cy="12" r="2.4"/></svg></a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="w-full flex flex-col gap-6 animate-in" style="animation-delay: 0.2s; opacity: 0;">
+        <div class="w-full flex flex-col">
             
-            <div class="glass-box rounded-[1.2rem] p-6 sm:p-7 transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)]">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h3 id="socials-heading" class="text-lg sm:text-xl font-display uppercase text-white leading-tight tracking-normal">Connect & Network</h3>
-                        <p id="socials-subheading" class="text-zinc-500 text-[10px] sm:text-xs font-bold uppercase tracking-widest mt-0.5">Direct communication channels & platforms</p>
-                    </div>
-                    <a href="https://thataustrianone.eu/socials" class="px-4 py-2 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500 hover:text-white transition-all flex items-center gap-1.5 shrink-0">
-                        <span id="socials-more">All Socials</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                    <a href="https://github.com/der46er" target="_blank" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-white/40 transition-all">
-                        <svg class="w-6 h-6 fill-zinc-400 group-hover:fill-white transition-colors" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        <span class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-white">GitHub</span>
-                    </a>
-
-                    <a href="https://discord.gg/jTFfFD823J" target="_blank" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-[#5865F2]/60 hover:shadow-[0_0_20px_rgba(88,101,242,0.3)] transition-all">
-                        <svg class="w-6 h-6 fill-zinc-400 group-hover:fill-[#5865F2] transition-colors" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                        <span class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-[#5865F2]">Discord</span>
-                    </a>
-
-                    <a href="https://youtube.com/@der_46er" target="_blank" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-[#FF0000]/60 hover:shadow-[0_0_20px_rgba(255,0,0,0.3)] transition-all">
-                        <svg class="w-6 h-6 fill-zinc-400 group-hover:fill-[#FF0000] transition-colors" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        <span class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-[#FF0000]">YouTube</span>
-                    </a>
-
-                    <a href="https://twitter.com/der_46er" target="_blank" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-white/40 transition-all">
-                        <svg class="w-6 h-6 fill-zinc-400 group-hover:fill-white transition-colors" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        <span class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-white">X / Twitter</span>
-                    </a>
-
-                    <a href="https://t.me/der_46er" target="_blank" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-[#229ED9]/60 hover:shadow-[0_0_20px_rgba(34,158,217,0.3)] transition-all">
-                        <svg class="w-6 h-6 fill-zinc-400 group-hover:fill-[#229ED9] transition-colors" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.987z"/></svg>
-                        <span class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-[#229ED9]">Telegram</span>
-                    </a>
-
-                    <button onclick="copyEmail()" class="glass-box rounded-xl p-3.5 flex flex-col items-center justify-center gap-2 text-center group hover:border-emerald-500/60 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all cursor-pointer">
-                        <svg class="w-6 h-6 stroke-zinc-400 group-hover:stroke-emerald-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                        <span id="email-btn-text" class="text-xs font-black uppercase tracking-wider text-zinc-300 group-hover:text-emerald-400">Email</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="glass-box rounded-[1.2rem] p-6 sm:p-8 transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)]">
+            <div class="glass-box part rounded-[1.2rem] p-6 sm:p-8 transition-all duration-300">
                 <div class="mb-5">
                     <h3 id="stack-heading" class="text-lg sm:text-xl font-display uppercase text-white leading-tight tracking-normal">Skills & Tech Stack</h3>
                     <p id="stack-subheading" class="text-zinc-500 text-[10px] sm:text-xs font-bold uppercase tracking-widest mt-0.5">Operating systems, hardware engineering & production software</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="tech-stack-grid">
+                <div id="term" class="rounded-xl bg-black/60 border border-white/10 overflow-hidden text-sm">
+                    <div id="term-glow" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+                    <div class="flex items-center gap-2 px-5 py-2 border-b border-white/10 select-none">
+                        <div class="flex items-baseline gap-2">
+                            <span id="term-brand" class="text-[9.7px] leading-none text-white" style="font-family:'Orbitron',sans-serif;font-weight:700">TXAO</span>
+                        <span class="font-display uppercase text-[10px] leading-none text-zinc-400">OS</span>
+                        </div>
+                        <div id="term-tabs" class="ml-auto flex gap-1">
+                            <button type="button" data-cmd="os">Software</button>
+                            <button type="button" data-cmd="hardware">Skills</button>
+                            <button type="button" data-cmd="creative">Creative</button>
+                            <button type="button" data-cmd="rig">Rig</button>
+                            <button type="button" data-cmd="gear">Gear</button>
+                            <button type="button" data-cmd="music">Music</button>
+                        </div>
+                    </div>
+                    <div class="px-5 py-4 cursor-text" id="term-body">
+                        <div id="term-out" role="log" class="overflow-hidden text-zinc-200"></div>
+                        <form id="term-form" class="flex items-center gap-2 mt-1">
+                            <span class="text-[#98e8c1]" aria-hidden="true">$</span>
+                            <input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" class="flex-1 min-w-0 bg-transparent outline-none text-white placeholder:text-zinc-600" />
+                        </form>
+                    </div>
                 </div>
             </div>
 
-            <div class="glass-box rounded-[1.2rem] p-6 sm:p-8 transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)]">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h3 id="setup-heading" class="text-lg sm:text-xl font-display uppercase text-white leading-tight tracking-normal">Workstation & Setup</h3>
-                        <p id="setup-subheading" class="text-zinc-500 text-[10px] sm:text-xs font-bold uppercase tracking-widest mt-0.5">Primary computing hardware & Gear</p>
-                    </div>
-                    <div class="grid grid-cols-3 sm:flex gap-1.5 p-1 bg-black/40 rounded-xl border border-white/5 w-full sm:w-auto shrink-0" id="setup-tabs">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="setup-items-grid">
+            <div class="glass-box part rounded-[1.2rem] p-6 sm:p-8 transition-all duration-300">
+                <h3 id="gallery-heading" class="mb-2 text-center text-2xl font-display uppercase text-white tracking-normal">Gallery</h3>
+                <div id="gallery-grid"></div>
+                <div class="flex justify-center items-center gap-5 mt-3">
+                    <button type="button" id="gallery-more" class="py-3 font-display uppercase text-xs text-white underline decoration-white/30 hover:decoration-white decoration-1 underline-offset-8 transition-colors"></button>
+                    <button type="button" id="gallery-close" class="hidden py-3 font-display uppercase text-xs text-zinc-400 hover:text-white transition-colors"></button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="glass-box rounded-[1.2rem] p-6 flex flex-col justify-between transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)]">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Activity
-                        </span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.308c-.216.354-.675.467-1.03.25-2.868-1.753-6.478-2.15-10.732-1.176-.404.093-.81-.157-.903-.562-.093-.404.157-.81.562-.903 4.654-1.066 8.653-.615 11.85 1.338.356.216.468.675.253 1.03zm1.463-3.26c-.272.44-.847.58-1.287.31-3.28-2.015-8.28-2.6-12.16-1.42-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 4.417-1.34 9.93-.678 13.682 1.624.44.272.58.847.31 1.287zm.126-3.41c-3.933-2.336-10.433-2.55-14.214-1.402-.603.183-1.242-.163-1.425-.766-.183-.603.163-1.242.766-1.425 4.34-1.318 11.516-1.064 16.035 1.62.543.322.72.1.398 1.572-.322.544-1.023.72-1.56.398z"/></svg>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <div id="spotify-art-wrap" class="w-16 h-16 rounded-full overflow-hidden bg-black/50 border border-white/10 shrink-0 flex items-center justify-center">
-                            <img id="spotify-art" src="/assets/favicon.png" alt="Cover" class="w-full h-full object-cover hidden" />
-                            <div id="spotify-placeholder" class="text-zinc-600 text-xs font-bold uppercase tracking-widest">Idle</div>
-                        </div>
-                        <div class="overflow-hidden min-w-0">
-                            <p id="spotify-status-text" class="text-[9px] font-black uppercase tracking-widest text-blue-400 mb-0.5">Currently offline</p>
-                            <p id="spotify-title" class="text-sm font-black italic uppercase text-white truncate leading-tight">Not playing</p>
-                            <p id="spotify-artist" class="text-zinc-500 text-xs font-bold uppercase tracking-widest truncate">Spotify</p>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" class="group glass-box rounded-[1.2rem] p-6 flex items-center justify-between transition-all duration-300 hover:border-emerald-500/80 hover:shadow-[0_0_50px_-5px_rgba(16,185,129,0.3)] active:scale-[0.99]">
-                    <div class="flex items-center gap-4 min-w-0">
-                        <div class="w-14 h-14 rounded-full bg-[#1DB954]/10 border border-[#1DB954]/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.308c-.216.354-.675.467-1.03.25-2.868-1.753-6.478-2.15-10.732-1.176-.404.093-.81-.157-.903-.562-.093-.404.157-.81.562-.903 4.654-1.066 8.653-.615 11.85 1.338.356.216.468.675.253 1.03zm1.463-3.26c-.272.44-.847.58-1.287.31-3.28-2.015-8.28-2.6-12.16-1.42-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 4.417-1.34 9.93-.678 13.682 1.624.44.272.58.847.31 1.287zm.126-3.41c-3.933-2.336-10.433-2.55-14.214-1.402-.603.183-1.242-.163-1.425-.766-.183-.603.163-1.242.766-1.425 4.34-1.318 11.516-1.064 16.035 1.62.543.322.72.1.398 1.572-.322.544-1.023.72-1.56.398z"/></svg>
-                        </div>
-                        <div class="overflow-hidden">
-                            <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 mb-0.5 block">Spotify Profile</span>
-                            <h4 class="text-base font-black italic uppercase text-white truncate group-hover:text-emerald-400 transition-colors leading-tight">@der_46er</h4>
-                            <p class="text-zinc-500 text-xs font-bold uppercase tracking-widest truncate">Open in Spotify</p>
-                        </div>
-                    </div>
-                    <div class="text-zinc-600 group-hover:text-white transition-all transform group-hover:translate-x-1 shrink-0">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                    </div>
+            <footer class="glass-box part rounded-[1.2rem] p-6 sm:p-8 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-4">
+                <button onclick="toggleLang()" id="lang-indicator" aria-label="Switch language" class="row-start-2 sm:row-start-1 sm:col-start-1 justify-self-start p-2 -m-2 hover:scale-105 active:scale-95 transition-all duration-200"></button>
+                <!-- the question turns into the way home on hover; both sit in the same grid cell so nothing shifts -->
+                <a href="https://thataustrianone.eu" class="done group col-span-2 sm:col-span-1 row-start-1 sm:col-start-2 justify-self-center grid justify-items-center py-2 font-display uppercase text-white text-lg whitespace-nowrap">
+                    <span id="done-title" class="[grid-area:1/1] transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">Done reading?</span>
+                    <span class="[grid-area:1/1] transition-opacity opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">&larr; <span id="done-btn">Back to home</span></span>
                 </a>
-            </div>
+                <a href="https://thataustrianone.eu/legal/" class="row-start-2 sm:row-start-1 sm:col-start-3 justify-self-end py-2 text-zinc-400 hover:text-white text-[10px] sm:text-xs font-black italic tracking-widest uppercase transition-colors select-none">
+                    © <span id="year">2026</span> — @der_46er
+                </a>
+            </footer>
 
-            <div class="glass-box rounded-[1.2rem] p-6 sm:p-8 transition-all duration-300 hover:border-blue-500/80 hover:shadow-[0_0_50px_-5px_rgba(59,130,246,0.3)]">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
-                    <div>
-                        <h3 id="gallery-heading" class="text-lg sm:text-xl font-display uppercase text-white leading-tight tracking-normal">Gallery</h3>
-                        <p id="gallery-subheading" class="text-zinc-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest mt-1 max-w-2xl leading-relaxed">
-                        </p>
-                    </div>
-
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 shrink-0 self-start text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
-                        <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        <span id="gallery-hint">Click to expand</span>
-                    </div>
-                </div>
-                
-                <div id="gallery-unloaded" class="text-center py-10 flex flex-col items-center justify-center gap-4">
-                    <p id="gallery-unloaded-desc" class="text-zinc-500 text-xs font-bold uppercase tracking-widest max-w-md mx-auto">Gallery is not loaded to increase performance</p>
-                    <button onclick="initGalleryLoad()" class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-blue-500 text-white hover:bg-blue-600 hover:shadow-[0_0_25px_rgba(59,130,246,0.4)] active:scale-95 transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
-                        <span id="gallery-load-btn-text">Load Gallery</span>
-                    </button>
-                </div>
-
-                <div id="gallery-grid" class="hidden columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-                </div>
-
-                <div id="gallery-bottom-actions" class="hidden mt-8 flex flex-wrap items-center justify-center gap-3">
-                    <button id="gallery-load-more" onclick="loadMoreImages()" class="hidden px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500 hover:text-white hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] active:scale-95 transition-all flex items-center gap-2">
-                        <span id="gallery-load-more-text">Load More</span>
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    
-                    <button id="gallery-unload-btn" onclick="unloadGallery()" class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500 hover:text-white hover:shadow-[0_0_25px_rgba(244,63,94,0.3)] active:scale-95 transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                        <span id="gallery-unload-btn-text">Unload Gallery</span>
-                    </button>
-                </div>
-            </div>
-
+        </div>
         </div>
     </main>
 
-    <footer class="w-full flex justify-between items-center px-6 py-5 md:py-4 shrink-0 relative z-10 select-none">
-        <button onclick="toggleLang()" id="lang-indicator" class="focus:outline-none hover:scale-105 active:scale-95 transition-all duration-200">
-        </button>
-        <p onclick="window.location.href='https://thataustrianone.eu/legal/'" class="cursor-pointer text-zinc-600 text-[10px] sm:text-xs font-black italic tracking-widest uppercase opacity-70 hover:opacity-100 hover:text-white transition-all duration-300">
-            © <span id="year">2026</span> — @der_46er
-        </p>
-    </footer>
 
     <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 bg-black/90 backdrop-blur-xl z-[300] flex items-center justify-center p-4 cursor-pointer opacity-0 transition-opacity duration-300">
         <button onclick="closeLightbox()" aria-label="Close" class="absolute top-5 right-5 sm:top-7 sm:right-7 z-[310] w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95">
@@ -482,17 +453,17 @@
         document.getElementById('year').innerText = new Date().getFullYear();
 
         const DISCORD_ID = "964500222870945873";
-        const GITHUB_GALLERY_API = "https://api.github.com/repos/der46er/website/contents/assets/gallery";
-        const GITHUB_GALLERY_RAW = "/assets/gallery";
 
         const translations = {
             de: {
                 flag: "/assets/flags/austria-flag.webp",
                 alt: "Austria Flag",
                 heroTitle: "Über Mich",
+                doneTitle: "Fertig gelesen?",
+                doneBtn: "Zur Startseite",
                 profileLocation: "Oberösterreich, AT",
                 profileRole: "IT-Systemtechniker & Social Media Creator",
-                profileBio: "IT-Systemtechniker und Social Media Creator aus Oberösterreich. Spezialisiert auf Hardware-Instandhaltung, Computer-Systeme und modernes Webdesign. Online aktiv als @der_46er und @not_der46er sowie Gründer der pr0jectz3ro Community.",
+                profileBio: "IT-Techniker aus Oberösterreich. Ich repariere Computer, baue Websites und mache Content.",
                 statusNames: {
                     online: "ONLINE",
                     idle: "ABWESEND",
@@ -507,13 +478,10 @@
                 stackHeading: "Fähigkeiten & Tech Stack",
                 stackSubheading: "Betriebssysteme, Hardware-Technik & Produktions-Tools",
                 stackData: {
-                    "Systeme & OS": ["Windows 11 IoT Enterprise LTSC", "Linux Mint 6.17", "Android 16", "iOS 27", "Google Wear OS 6"],
-                    "Hardware & Bereitstellung": ["Systembau", "Hardware-Reparatur", "Kabelmanagement", "Gerätebereitstellung (Smartphones & PCs)"],
-                    "Produktion & Creative": ["DaVinci Resolve", "OBS Studio", "Procreate", "Image Toolbox"]
+                    "Systeme & OS": ["Windows 11 IoT Enterprise LTSC", "Pop!_OS 26.04 LTS", "Android 17 · HyperOS 4", "ColorOS 17 · iPadOS 27.2", "Wear OS 6", "Vivaldi", "Proton Suite"],
+                    "Hardware & Bereitstellung": ["Custom-PC-Bau", "Fehlerdiagnose", "Custom-Kabelführung", "Handy- & PC-Deployment", "Server-Administration"],
+                    "Produktion & Creative": ["DaVinci Resolve", "OBS Studio", "Procreate", "Image Toolbox · Photocraft", "Claude Code :]]", "Google Antigravity IDE"]
                 },
-                setupHeading: "Workstation & Setup",
-                setupSubheading: "Hardware-Konfiguration und Gear",
-                setupCategories: ["Gaming PC", "Gear", "Software"],
                 setupData: {
                     "Gaming PC": [
                         { label: "Prozessor", val: "AMD Ryzen 9 5900X" },
@@ -524,30 +492,15 @@
                         { label: "Kühlung", val: "10x AsiaHorse Cosmiq Fans" }
                     ],
                     "Gear": [
+                        { label: "Smartphones", val: "Xiaomi 17 Ultra & Xiaomi 14T Pro" },
+                        { label: "Tablet", val: "iPad Air M2 13\" & Oppo Pad 5 Pro" },
                         { label: "Monitore", val: "2x ROG Swift 240Hz OLED + Lenovo 24\" IPS" },
                         { label: "Mikrofon", val: "FIFINE Dynamic AM8" },
                         { label: "Tastatur", val: "Razer BlackWidow V3" },
-                        { label: "Maus", val: "Razer Basilisk V3" },
-                        { label: "Tablet", val: "iPad Air M2 13\"" },
-                        { label: "Smartphones", val: "Xiaomi 17 Ultra & 14T Pro" }
-                    ],
-                    "Software": [
-                        { label: "Betriebssysteme", val: "Windows 11 IoT Enterprise LTSC" },
-                        { label: "Videoschnitt", val: "DaVinci Resolve 21" },
-                        { label: "Browser", val: "Vivaldi" },
-                        { label: "Sicherheit", val: "Proton Suite" },
-                        { label: "Streaming", val: "OBS Studio" },
-                        { label: "IDE", val: "Google Antigravity IDE" }
+                        { label: "Maus", val: "Razer Basilisk V3" }
                     ]
                 },
                 galleryHeading: "Galerie",
-                gallerySubheading: "EINE PERSÖNLICHE AUSWAHL AN BILDERN, AUFGENOMMEN MIT VERSCHIEDENEN KAMERAS & SMARTPHONES.",
-                galleryHint: "Klicken zum Vergrößern",
-                galleryUnloaded: "Galerie ist nicht geladen, um die Performance zu verbessern",
-                galleryLoadBtn: "Galerie laden",
-                galleryLoadMore: "Mehr anzeigen",
-                galleryUnloadBtn: "Galerie entladen",
-                noImages: "Keine Bilder verfügbar.",
                 nowPlaying: "Hört gerade live",
                 offline: "Offline",
                 notPlaying: "Keine Wiedergabe",
@@ -558,9 +511,11 @@
                 flag: "/assets/flags/united-kingdom-flag.webp",
                 alt: "UK Flag",
                 heroTitle: "About Me",
+                doneTitle: "Done reading?",
+                doneBtn: "Back to home",
                 profileLocation: "Upper Austria, AT",
                 profileRole: "IT System Technician & Social Media Creator",
-                profileBio: "IT system technician and social media creator based in Upper Austria. Skilled in hardware repair, computer systems, and modern web design. Active online as @der_46er and @not_der46er, and founder of the pr0jectz3ro community.",
+                profileBio: "IT technician from Upper Austria. I fix computers, build websites and make content.",
                 statusNames: {
                     online: "ONLINE",
                     idle: "IDLE",
@@ -575,13 +530,10 @@
                 stackHeading: "Skills & Tech Stack",
                 stackSubheading: "Operating systems, hardware engineering & production software",
                 stackData: {
-                    "Systems & OS": ["Windows 11 IoT Enterprise LTSC", "Linux Mint 6.17", "Android 16", "iOS 27", "Google Wear OS 6"],
-                    "Hardware & Provisioning": ["System Assembly", "Computer Repair", "Cable Management", "Device Provisioning (Phones & PCs)"],
-                    "Production & Creative": ["DaVinci Resolve", "OBS Studio", "Procreate", "Image Toolbox"]
+                    "Systems & OS": ["Windows 11 IoT Enterprise LTSC", "Pop!_OS 26.04 LTS", "Android 17 · HyperOS 4", "ColorOS 17 · iPadOS 27.2", "Wear OS 6", "Vivaldi", "Proton Suite"],
+                    "Hardware & Provisioning": ["Custom PC Builds", "Fault Diagnosis", "Custom Cable Routing", "Phone & PC Deployment", "Server Administration"],
+                    "Production & Creative": ["DaVinci Resolve", "OBS Studio", "Procreate", "Image Toolbox · Photocraft", "Claude Code :]]", "Google Antigravity IDE"]
                 },
-                setupHeading: "Workstation & Setup",
-                setupSubheading: "Core computing hardware and Gear",
-                setupCategories: ["Gaming PC", "Gear", "Software"],
                 setupData: {
                     "Gaming PC": [
                         { label: "Processor", val: "AMD Ryzen 9 5900X" },
@@ -592,30 +544,15 @@
                         { label: "Airflow", val: "10x AsiaHorse Cosmiq Fans" }
                     ],
                     "Gear": [
+                        { label: "Mobile", val: "Xiaomi 17 Ultra & Xiaomi 14T Pro" },
+                        { label: "Tablet", val: "iPad Air M2 13\" & Oppo Pad 5 Pro" },
                         { label: "Displays", val: "2x ROG Swift 240Hz OLED + Lenovo 24\" IPS" },
                         { label: "Microphone", val: "FIFINE Dynamic AM8" },
                         { label: "Keyboard", val: "Razer BlackWidow V3" },
-                        { label: "Mouse", val: "Razer Basilisk V3" },
-                        { label: "Tablet", val: "iPad Air M2 13\"" },
-                        { label: "Mobile", val: "Xiaomi 17 Ultra & 14T Pro" }
-                    ],
-                    "Software": [
-                        { label: "Operating Systems", val: "Windows 11 IoT Enterprise LTSC" },
-                        { label: "Editing Suite", val: "DaVinci Resolve 21" },
-                        { label: "Primary Browser", val: "Vivaldi" },
-                        { label: "Security", val: "Proton Suite" },
-                        { label: "Broadcasting", val: "OBS Studio" },
-                        { label: "IDE", val: "Google Antigravity IDE" }
+                        { label: "Mouse", val: "Razer Basilisk V3" }
                     ]
                 },
                 galleryHeading: "Gallery",
-                gallerySubheading: "A PERSONAL SELECTION OF SHOTS CAPTURED ON VARIOUS PHONES & CAMERAS.",
-                galleryHint: "Click to expand",
-                galleryUnloaded: "Gallery is not loaded to increase performance",
-                galleryLoadBtn: "Load Gallery",
-                galleryLoadMore: "Load More",
-                galleryUnloadBtn: "Unload Gallery",
-                noImages: "No images available.",
                 nowPlaying: "Listening Live",
                 offline: "Offline",
                 notPlaying: "Not playing",
@@ -625,191 +562,516 @@
         };
 
         let currentLang = localStorage.getItem('siteLang') || 'en';
-        let activeSetupTab = 0;
-        let galleryImages = [];
-        let isGalleryLoaded = false;
+        // date_time of every photo in /assets/gallery (small copies in thumbs/): the four on show first, then newest first
+        const galleryFiles = [
+            '20261126_032011', '20261103_234826', '20260516_182932', '20260823_145807',
+            '20261209_021656', '20261204_071021', '20261129_171338', '20261125_192138',
+            '20261121_145906', '20261113_230915', '20261112_193146', '20261112_075956',
+            '20261104_215312', '20261027_223024', '20261023_170239', '20261002_185341',
+            '20260926_202939', '20260925_190701', '20260827_122318', '20260824_192216',
+            '20260817_161946', '20260809_210817', '20260621_160140', '20260619_030119',
+            '20260603_025041', '20260520_173700', '20260506_192151', '20260502_220754',
+            '20260426_200719', '20260331_222601'
+        ];
+        const galleryTall = new Set([   // the upright ones, so the layout is right before they load
+            '20261209_021656', '20261204_071021', '20261129_171338', '20261125_192138',
+            '20261113_230915', '20261112_193146', '20261112_075956', '20261027_223024',
+            '20260827_122318', '20260823_145807', '20260817_161946', '20260621_160140',
+            '20260619_030119', '20260520_173700', '20260426_200719', '20260331_222601'
+        ]);
+        // a picture is only fetched when its frame is about to scroll into view
+        const gallerySeen = new IntersectionObserver(entries => entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            gallerySeen.unobserve(e.target);
+            const img = e.target.firstChild;
+            img.src = img.dataset.src;
+        }), { rootMargin: '150px' });
+        const galleryStart = 4;   // the rest is only downloaded when the visitor asks for it
+        let galleryShown = galleryStart;
         let latestLanyardData = null;
 
-        const INITIAL_BATCH_COUNT = 8;
-        const BATCH_INCREMENT = 8;
-        let visibleImageCount = INITIAL_BATCH_COUNT;
-        let imageQueue = [];
-        let isProcessingQueue = false;
+        // Skills as a terminal. The list is printed up front, so nobody has to type to read it.
+        const termWords = {
+            en: { help: 'Commands: software, skills, creative, rig, gear, music, whoami, clear\nSome commands are not listed.', unknown: 'command not found. Try "help".', hint: 'curious? type something', labels: ['Software', 'Skills', 'Creative', 'Rig', 'Gear', 'Music'], who: 'Nick. IT technician from Upper Austria.' },
+            de: { help: 'Befehle: software, skills, creative, rig, gear, music, whoami, clear\nManche Befehle stehen nicht dabei.', unknown: 'Befehl nicht gefunden. Versuch "help".', hint: 'neugierig? tipp etwas ein', labels: ['Software', 'Skills', 'Kreatives', 'Rig', 'Gear', 'Musik'], who: 'Nick. IT-Techniker aus Oberösterreich.' }
+        };
+        // Every answer is an ASCII picture beside its text, both decoding out of random characters
+        const noise = 'abcdefghijklmnopqrstuvwxyz0123456789.:-=+*/<>';
+        let termFrame = 0, markColour = '#f4f4f5';
+        const dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+        const poly = (g, points) => { g.beginPath(); points.forEach(([x, y]) => g.lineTo(x, y)); g.fill(); };
+        const hole = (g, draw) => { g.globalCompositeOperation = 'destination-out'; draw(); g.globalCompositeOperation = 'source-over'; };
+        const pictures = {   // drawn on a 100 x 100 square
+            flower(g) { for (let i = 0; i < 8; i++) { g.save(); g.translate(50, 50); g.rotate(i * Math.PI / 4); poly(g, [[0, 0], [-12, -30], [0, -50], [12, -30]]); g.restore(); } dot(g, 50, 50, 15); hole(g, () => dot(g, 50, 50, 8)); }
+        };
+        const txaoMark = String.raw`#####################    #####           #####
+#####################    +#####        +#####
+#####################      #####+     ######
+        +####               ######   #####+
+        +####                +#####+#####
+        +####                  #########
+        +####                   #######
+        +####                   #######
+        +####                 +#########
+        +####                ###### #####+
+        +####               #####+   ######
+        +####             +#####      +#####
+        +####            +#####         #####+
+        +###+            ####+           #####
 
-        function getOptimizedThumb(rawUrl) {
-            return `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=600&output=webp&q=75`;
+
+  #################+      +#################
++####################    ####################+
+#####################    #####################
+####             ####    ####             ####
+####             ####    ####             ####
+####             ####    ####             ####
+####             ####    ####             ####
+#####################    ####             ####
+#####################    ####             ####
+####+++++++++++++####    ####             ####
+####             ####    ####             ####
+####             ####    #####################
+####             ####    #####################
+####             ####     ##################+`;
+        const catWhite = String.raw`
+                                      ..
+                                     :+%-.
+                                  .:+@@@*                  ....
+       .::.                     .-*@@@@@*.           .:-=*#%%%-
+      .-@@%#+-.              .:+%@@@@@@@-.        :=*%@@@@@@@@+.
+      .*@@@@@@%*-.     ..:-+#%@@@@@@@@@* ....... .+#%@@@@@@@@@#
+     ..%@@@@@@@@@%*++*#%@@@@@@@@@@@@@@@@%%@@@@@@%#*=::=%@@@@@@#.
+     ..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*-:=%@@@@@@*
+      :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=:=#@@@@@@@@@=
+     ..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#::+%@@@@@@@@@@%.
+      .#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##@@@@@@@@@@@@@-.
+      .-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+.
+    . : *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+ .  .
+    :..:.%@@@#:::----===+*#%@@@@@@@@@@@@@@@%#**+==---::::%@##- .-
+  ..:: .+@@@@:+@%%%%#+     .-%@@@@@@@@@@@@:.    .##%%%@@=-@@@%#*+++++..
+ .=@%#*-:*@@%.*@@@@@@#     .:@@@@@@@@@@@@@:.    -@@@@@@@=-@@@@@@@@@@%.
+  .+@@@@@@@@@+:-+@@@@@:     *@@@@@@@@@@@@@*.   .#@@@@%*::%@@@@@@@@@%:.
+    =@@@@@@@@@@##@@@@@@+-:=#@@@@@@@@@@@@@@@#=-+%@@@@@*=#@%@@@@@@@%+.
+    .:#@@@@@@#=-++=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=. *++%@@@@#=..
+      .-#@@@@*--*%@@%@@@@@@@@@@@@@@@@@@@@@@@@@@%=#@*-:+#@@@@+-..
+        .:=#@@@@@#-:=%@@@@@@@@@@@@@@@@@@@@@@@@@@*.+@@@@@@@@@*-..
+         :.=@@@@#.+%@@@@@@@@@@*:....:-+%@@@@@@@@@#.*@@@@@#@@@@%*-.
+       .:+%@@@@@*.@@@@@@@@@@@@%-       :@@@@@@@@@@--@@@@*.%%%%%@@%=.
+     .=#@@@@@@@@%.+@@@@@@@@@@@@@%#****#%@@@@@@@@@@:=@@@@-..... .:--: .
+    :#@@@@@@@@@@@%::*@@@@@@@@@@@@@@@@@@@@@@@@@@@@=:%@@@#.
+     .:-*%@@@@@@@@@#-:-+#####*+=-::::-*%@@@@@@%+:=%@@@%:.
+          ::=+#@@@@@@%-                    -:. =%@@@@*:.
+          ..=- .+@@@%:                         +@@%*-
+         ..*%@=:%@@#.                          .---:..
+          :. -%+.*%:                           :%@@*..
+           .=*#@#:.                            +@@= :
+             ..#@%                             %@@#: .
+              .-@#                            *@@%:
+               .+#                            @@@=
+                .#.                         *@@@*.
+                 -=                        %@@@%.
+                 .+=                     #@@@@@-:
+                .--%+.                 #@@@@@@# .==-.
+               -#@@@@%*-            #@@@@@@@@@#=%@@@+.
+
+
+`;
+        const catPink = String.raw`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                      #
+
+
+
+
+
+
+
+                        #######@@#@@@@@@###
+                      #@@@@@@@@@@@@@@@@@@@@@@@#
+                     #@@@@@@@@@@@@@@@@@@@@@@@@@
+                    #@@@@@@@@@@@@@@@@@@@@@@@@@@
+                    @@@@@@@@@@@@@@@@@@@@@@@@@@@
+                   #@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                   #@@@@@@@@@@@@@@@@@@@@@@@@@@
+                   #@@@@@@@@@@@@@@@@@@@@@@@@##
+                   #@@@@@@@@@@@@@@@@@@@@@@@@
+                    @@@@@@@@@@@@@@@@@@@@@@#
+                    #@@@@@@@@@@@@@@@@@@@#
+                      #@@@@@@@@@@@@@@##
+                        ###@@@@@@###
+
+
+`;
+        // the shape is filled with its own word, like the flowers in the background
+        function termPicture(shape, word) {
+            const cols = 33, rows = 19, canvas = document.createElement('canvas');
+            canvas.width = cols; canvas.height = rows;
+            const g = canvas.getContext('2d', { willReadFrequently: true });
+            g.scale(cols / 100, rows / 100);
+            g.fillStyle = '#000';
+            pictures[shape](g);
+            const alpha = g.getImageData(0, 0, cols, rows).data;
+            let k = 0;
+            return Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => alpha[(y * cols + x) * 4 + 3] > 110 ? word[k++ % word.length] : ' ').join('')).join('\n');
         }
-
-        function processSequentialQueue() {
-            if (isProcessingQueue || imageQueue.length === 0) return;
-            isProcessingQueue = true;
-
-            const item = imageQueue.shift();
-            const { imgEl, wrapperEl, src, fallbackSrc } = item;
-
-            const loader = new Image();
-            loader.src = src;
-
-            loader.onload = () => {
-                imgEl.src = src;
-                imgEl.classList.remove('opacity-0');
-                wrapperEl.classList.remove('shimmer-loader');
-                isProcessingQueue = false;
-                processSequentialQueue();
-            };
-
-            loader.onerror = () => {
-                const fallbackLoader = new Image();
-                fallbackLoader.src = fallbackSrc;
-
-                fallbackLoader.onload = () => {
-                    imgEl.src = fallbackSrc;
-                    imgEl.classList.remove('opacity-0');
-                    wrapperEl.classList.remove('shimmer-loader');
-                    isProcessingQueue = false;
-                    processSequentialQueue();
-                };
-
-                fallbackLoader.onerror = () => {
-                    wrapperEl.classList.remove('shimmer-loader');
-                    isProcessingQueue = false;
-                    processSequentialQueue();
-                };
-            };
+        function termDecode(parts) {
+            cancelAnimationFrame(termFrame);
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, start = performance.now();
+            const speed = 18;   // ms per typed character
+            let total = 0;
+            parts.forEach(part => {
+                if (part.type) { part.from = total; total += part.text.length; }
+                else part.at = Array.from(part.text, () => 100 + Math.random() * 700);
+            });
+            const end = Math.max(800, total * speed), list = document.getElementById('term-list');
+            list?.classList.toggle('bk-typing', total > 0 && !calm);
+            let last = -1e9;
+            (function frame(now) {
+                const age = calm ? 1e9 : now - start;
+                if (age - last > (total ? 15 : 40) || age > end) {
+                    last = age;
+                    parts.forEach(({ el, text, at, type, from }) => {
+                        if (type) {
+                            // the untyped rest is there but invisible, so words never jump to another row
+                            const n = Math.max(0, Math.floor(age / speed) - from), rest = document.createElement('span');
+                            rest.textContent = text.slice(n);
+                            rest.style.visibility = 'hidden';
+                            el.replaceChildren(text.slice(0, n), rest);
+                            return;
+                        }
+                        // textContent only, so typed input stays plain text
+                        el.textContent = Array.from(text, (ch, i) => age >= at[i] || ch === '\n' || (ch === ' ' && (el.tagName !== 'PRE' || Math.random() > .12)) || ch === '\u00a0' ? ch : noise[Math.floor(Math.random() * noise.length)]).join('');
+                    });
+                }
+                if (age <= end) termFrame = requestAnimationFrame(frame);
+                else list?.classList.remove('bk-typing');
+            })(start);
         }
-
+        // layers: [[text, colour]] stacked on top of each other. lines: [text, colour, label, labelColour]
+        function termShow(layers, lines, size, chat) {
+            const out = document.getElementById('term-out'), parts = [];
+            out.replaceChildren();
+            const make = (tag, parent, text) => {
+                const el = parent.appendChild(document.createElement(tag));
+                if (text !== undefined) parts.push({ el, text });
+                return el;
+            };
+            if (layers.length) {
+                const art = make('div', out);
+                art.id = 'term-art';
+                art.setAttribute('aria-hidden', 'true');
+                const cols = Math.max(...layers.map(([text]) => Math.max(...text.split('\n').map(line => line.length))));
+                const share = layers[0][0] === txaoMark ? .45 : 1;   // the logo stays smaller on a phone
+                const rows = Math.max(...layers.map(([text]) => text.split('\n').length));
+                art.style.fontSize = art.style.lineHeight = `min(${size || 18}px, calc((100vw - 5.5rem) * ${share / (cols * .6)}), calc(var(--art-h, 999px) / ${rows}))`;
+                layers.forEach(([text, colour]) => { make('pre', art, text).style.color = colour; });
+            }
+            const list = make('div', out);
+            list.id = 'term-list';
+            if (chat) list.className = 'bk-chat';
+            const info = chat || lines.some(l => l[2]), many = !info && lines.length > 8;
+            list.style.gridTemplateColumns = `repeat(${many ? 3 : 1}, minmax(0, 1fr))`;
+            if (many) { list.style.fontSize = '14px'; }
+            lines.forEach(([text, tint, label, accent]) => {
+                const el = make('div', list);
+                el.className = 'whitespace-pre-wrap';
+                if (tint) el.style.color = tint;
+                if (label) make('span', el, label + (list.classList.contains('bk-chat') ? '' : ': ')).style.color = accent;
+                make('span', el, text);
+            });
+            if (layers[0]?.[0] === txaoMark) {
+                const blocks = make('div', list);
+                blocks.className = 'flex mt-1';
+                // easter egg: a click paints the logo in that colour
+                ['#3f3f46', '#ff6b6b', '#98e8c1', '#fde68a', '#7bade2', '#f9a8d4', '#67e8f9', '#f4f4f5'].forEach(c => {
+                    const swatch = make('button', blocks);
+                    swatch.type = 'button';
+                    swatch.setAttribute('aria-label', 'Logo colour ' + c);
+                    swatch.style.cssText = `width:1.5rem;height:.9rem;background:${c};cursor:pointer`;
+                    swatch.addEventListener('click', () => { markColour = c; out.querySelector('#term-art pre').style.color = c; });
+                });
+            }
+            if (chat) parts.forEach(part => { part.type = part.el.tagName === 'SPAN'; });
+            termDecode(parts);
+        }
+        // ---- the meow minigame. Story from the flow map ----
+        const bkInvite = 'https://discord.gg/tKrjq8rdGv';
+        const bkAsk = 'Want an invite to our community Discord to celebrate?';
+        const bkStory = {
+            start:   { say: "Oh, you found the secret command. I bet you like kissing boys, don't you? :3", choices: { 'back': 'over', 'yes': 'gender', 'ew no': 'sure' } },
+            gender:  { say: 'Before I grant the final reward, tell me: are you a boy, girl, or neither? :3', choices: { 'boy': 'boy', 'girl': 'girl', 'neither': 'neither' } },
+            boy:     { say: "Ooh, I love kissing boyss! *kisses you gently*\nYou've won the ultimate prize! ^^", then: bkAsk, choices: { 'yes': 'link', 'no': 'over' } },
+            girl:    { say: 'Eww girls. Girls are scary.', choices: { "but i'm nice": 'fine' } },
+            fine:    { say: 'Ugh, fine! Even if girls are scary, the Discord is for everyone! Do you want to join us anyway?', choices: { 'yes': 'link', 'no': 'over' } },
+            neither: { say: "Fair enough! Labels are overrated anyway. Since you're sticking around, want an invite to our community Discord to celebrate?", choices: { 'yes': 'link', 'no': 'over' } },
+            link:    { say: "Here's the link! ^^", link: true, choices: { 'back': 'exit' } },
+            over:    { say: '', end: true, choices: { 'back': 'exit' } },
+            sure:    { say: 'Are you really sure?!', choices: { 'maybe a little': 'gender', 'run': 'run', "i'm serious": 'serious' } },
+            run:     { say: 'You tried to run, but failed.', end: true, choices: { 'back': 'exit' } },
+            serious: { say: "Oh, so you're in denial, huh? Let me run some tests to really make sure!", scan: 'knew' },
+            knew:    { say: 'Ha, knew it :3', then: bkAsk, choices: { 'yes': 'link', 'no': 'over' } }
+        };
+        let bkNode = null, bkTimer = 0;
+        const bkLater = (fn, ms) => { bkTimer = setTimeout(fn, ms); };
+        function bkStop() {
+            clearTimeout(bkTimer);
+            bkNode = null;
+            document.getElementById('term-in').placeholder = termWords[currentLang].hint;
+        }
+        // the pictures as text layers [text, colour]; screens without one use the first ASCII cat
+        const bkArt = {"start":[["     .#+                                        -#+\n    :%@@%-                                    -%@@@:\n   .%@@@@@*.                                :#@@@@@%\n   *@@@@@@@%-        .                    .*@@@@@@@@-\n  -@@@@@@@@@@*.      +@%#+-.             =@@@@@@@@@@#\n  #@@@@@@@@@@@%-      #@@@@@#=.        .#@@@@@@@@@@@@.\n :@@@@@@@@@@@@@@+     .%@@@@@@@*:     =@@@@@@@@@@@@@@:\n =@@@@@@@@@@@@@@@#:    ..+@@@@@@@*:  *@@@@@@@@@@@@@@@=\n +@@@@@@@@@@@@@@%+. .=+##%@@@@@@@@@= .@@@@@@@@@@@@@@@=\n *@@@@@@@@@@@@%=  :*%%%#*+*@@@@@@@@@#*@@@@@@@@@@@@@@@-\n =@@@@@@@@@@@@#::.......::=@@@@@@@@@@@@@@@@@@@@@@@@@@.\n :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n  %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n  -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n   *@@@@@%%%%%%%%%%%@@@@@@@@@@#=---:::::::::#@@@@@%.\n   .%@@%   ...       :@@@@@@@@+      .##+ .#@@@@@%.\n    .%@@@. %@@:      +@@@@@@@@-      .@@@: #@@@@+\n     .#@* =@@@:      +@@@@@@@@-      .@@@* +@@%:\n:.     @= #@@@-      +@@@@@@@@=      -@@@# =@@%++##-\n:%@@@@@@= *@@@+      %@@@@@@@@%.     #@@@* +@@@@@#:\n .=%@@@@* :@@@%.    =@*+++%@@@@#:  :#@@@@* *@@@%-\n    .@#+ :-#@@@%=:-+@@-::-#@@@@@@@@@@@%= +==@@@.\n    :#      =@@@@@@@@@@@@@@@@@@@@@@@@@     =@@@%-\n   .%@@#  *%@@@@@@@%*%@%+::=++-.-@@@@@%# =%@@@@@@+\n   *@@@@@@@@@@@@@@@*.   .=+---=*@@@@@@@@@@@#%@@@%#-\n  .+==:..=#@@@@@@@@@@%%%@@@@@@@@@@@@@@@%*-\n           .-+#@@@@@@@@@@@@@@@@@@@*==-:\n                .:-==*@@@@@@@@@@@@*=\n               :*++==*@@@@@@@@@@@@@@+\n                .=#@@@@@@@@@@@@@@@@@@-\n                  -@@@@@@@@@@@@@@@@@@@.\n                :#@@@@@@@@@@@@@@@@@@@@#\n                .. *@@@@@@@@@@@@@@@@@@@-\n                  :@@@@@@@@@@@@@@@@@@@@%\n                  #@@@@@@@@@@@@@@@@@@@@@-\n                 =@@@@@@@@@@@@@@@@@@@@@@#\n                 %@@@@@@@@@@@@@@@@@@@@@@@.\n                =@@@@@@@@@@@@@@@@@@@@@@@@+\n                #@@@@@@@@@@@@@@@@@@@@@@@@#\n               .@@@@@@@@@@@@@@@@@@@@@@@@@@\n               =@@@@@@@@@@@@@@@@@@@@@@@@@@:\n               *@@@@@@@@@@@@@@@@@@@@@@@@@@=\n               %@@@@@@@@@@@@@@@@@@@@@@@@@@+","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n        #                               #\n      ##@###                          ##@##\n        ##                              #\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","#ef4444"]],"gender":[["                 =#@@%.\n                %@@*@@:\n                --.+@@:\n                  =@@=\n                  =@#\n  +:               :.               :\n =@@=             :@%             -%@-\n.@@@@*.            -:           :#@@@%.\n+@@@@@%:                       =@@@@@@+\n#@@@@@@@=             .:.     *@@@@@@@%\n@@@@@@@@@*.       .=*%@@     #@@@@@@@@@=\n@@@@@@@@@@%:    -#@@@@#=    *@@@@@@@@@@#\n@@@@@@@@@@@* .+%@@@@@@*-.  .#@@@@@@@@@@@\n#@@@@@@@@@@#+@@@@@@@@@@#+-   *@@@@@@@@@@.\n=@@@@@@@@@@@@@@@@@@#=: .-=*#%@@@@@@@@@@%\n %@@@@@%#@@@@@@@@@@*=*%@@%+------==*@@@*\n =@@@@@#: :-+*#%@@#%@@@@@:-==*@%= =+@@@:\n  *@@@@@:-@#*    . .@@@@@%.   .@@=.%@@*\n   +@@@# %@@#     +@@@@@@=     %@@::@%.\n    -%@=:@@@*     -@@@@@@=     @@@# #:\n:++=-=@:=@@@#     +@@@@@@+    -@@@@..\n =@@@@@:=@@@@.   .%@@@@@@%.  .%@@@% *%*+=-\n  .+@@@##@@#*=  .@@@*===*@@**%@@@@=.%@@%=\n   =@@@@@@@*+**#%@@@#***#@@@@@@@@@@@@-.\n  =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.\n .*%@*-*@@@@@@@@@@@@@@@#+=@@@@@@@@#@@@%.\n        :+%@@@@@@@@@=:.-+*@@@@@#+:  :--.\n           .:--#**@@%%@@@%#*=-.\n                :=@@@@@:\n              :#@@@@@@@@%#*+-\n            *-  %@@@@@@@@@+:\n           =+ .*%@@@@@@@@@=.\n          .%   .:#@@@@@@@#--.\n          *@@@@@@@@@@@@@@%.\n         .@@@@=-@@@@@@@@@@+\n         =@@@@= #@@@@@@@% =.\n         #@@@@# +@@@@@@@@::+\n        .@@@@@@.-@@@@@@@@= @.\n        -@@@@@@::@@@@@@@@= @=\n        =@@@@@@.-@@@@@@@@+ %#\n        =@@@@@@ =@@@@@@@@+ #@.\n        +@@@@@# +@@@@@@@@+ #@=\n        =@@@@@* #@@@@@@@@+ #@# .","#f4f4f5"]],"boy":[["                                          -#+:\n                                          .%@@@*=.                         .-+#%*\n                                           =@@@@@@#+:                 .-*#@@@@@@#\n                                            #@@@@@@@@@*-.         .-+#@@@@@@@@@@@.\n                                            .%@@@@@@@@@@@:-**:-=*%@@@@@@@@@@@@@@@-\n                                :=*:         .+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n                 *+:         :+%@@@.       -**#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n                #@@@%=.    -%@@@@@@     -*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n               -@@@@@@@- .*@@@@@@@# .-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n               %@@@@@@@%%@@@@@@@@@* %@@#*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n              =@@@@@@@@@@@@@@@@@@@#+=-.  %*#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n              :#@@@@@@@@@@@@@@@@@@@@=+* *@:=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n            .++%@@@@@@@@@@@@@@@@@@@@@%.-@@.=@@@%#+=-----=*@@@@@@@@@@@@@@@@@@@@@@=\n            :@@@@@@@@@@@@@@@@@@@@@@@@*-%*  **-.     .@%: +@@@@@@@@@@@@@@*- :@@@*\n          .+@@@@@@@@@@@@@@@@@@@@@@@@@@@@* .@         %% .@@@@@@@@@@@#=- :== =@+\n         =@@@@@@@@@@@@@@@@@@@@@@@@@@%+-: -%@*       .@%=+@@@@@@@@@@@%*#%@@=  .\n        *@@@@@@@@@@@@@@@@@@@%=.:*@@@-.*%@@@@@+     .#@@@@%=%@@@@@@@@@@@@@@.\n      .#@@@@@@@@@@@@@@@@@@@*    .@@@+ %@@@@@@@#*++#@@@@@@  #=-@@@@@@@@@@@-\n     :%@@@@@@@@@@@@@@@@@@%-      %@@%..#@@@@@@@@@@@@@@@%     #@@@@@@@@@*.\n    =@@@@@@@@@@@@@@@@@@@#.       %@@@%= :*#@@@@@@@@@@@@@*%#*@@@@@@@@@@#.\n   *@@@@@@@@@@@@@@@@@@@*        +@@@@@@@+- =@@@@@@@@@@@@@@@@@@@@@@@@@@:\n .#@@@@@@@@@@@@@@@@@@@# :#=::-=#@@@@@@@@@@.-@@@@@@@@@@@@@*==+@@@@@@@@@@-\n #@@@@@@@@@@@@@@@@@@@#  +%@@@@@@@@@@@@@@%:.%---+*##%%@@= :++ -@@*==+*#%%-\n+@@@@@@@@@@@@@@@@@@@@+-+--#*@* @@@@@@@@#..#@+#*+=- ::. .#@@@* @@%#*-:=-..\n=%@@@@@@@@@@@@@@@@-:@@@@@@+ @ =@@@@@@@+ =%@@@@@@%..%@:.%@@@@* @@@@@= %@@#.\n .#@@@@@@@@@@@@@#:.#@@@@@@  - @@@@@@@@%#@+ *@@#= -%@@.-@@@@@=-@@@@%: ==.\n   :+%@@@@@@@@#: =@@@@@@@*   *@@@@@@@@=-.. .:.:=#@@@@@@@@@@@@@@@@%..*.::\n      .-+*#*=..=%@@@@@@@# +@@*=--+@%*#**%%    -+%@%@@@@@@@@@@@@@* -@@%*=\n              :-@@@@@@@@@@@= :+#%@@*=--:.. :..*-:. #@@@@@@@@@@@# =@@@%=\n               .:=***#@@@@* *@@@@@@@@@@@%:.## *#*-.@@@@@@@@@@@@::@@@@*\n                     .@@@@* #@@%@@@@@@@@@@@@@: .: .@@@@@@@@@@@@.=@@@@%\n                      %@@@@. ..:%@@@@@@@@@@@@%%@@: =*%@@@@@@@@@##@@@@@\n                      +@@%- *@@@@@@@@@@@@@@@@@@@@@#+=:.=#@@@@@@@@@@@@@.\n                      .%#..**+=====++%@@@@@@@@@@@@@@@@%+..=#@@@@@@@@@@.\n                         .::.+*****- -@@@@@@@@@@@@@@@@@@@#+:.-*@@@@@@@-\n                             =@@@@@* +%@*=%@@@@@@@@@@@@@@@@@%*=%@@@@@@\n                              -%@@@@+-.. =@@@@@%@@@@@@@@@@@@@@@@@@@@@%\n                               .*@@@@@@@@@@@@@# -@@@@@@@@@@@@@@@@@@@%.\n                                 -%@@@@@@@@@@@@#.:%@@@@@@@@@@@@@@@@+:.-\n                                   =@@@@@@@@@@@@%: =%@@@@@@@@@@@@%@**%*\n                                    .*@@@@@@@@@@@@#:.%@@@@@%###=:.#@@@@*.\n                                      :*@@@@@@@@@@@@@@@@@@@+-:-=#@@@@@@@@*.\n                                        :+%@@@@@@@@@@@%%@@@@@@@@@@@@@@@@@@@=","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                         #@\n                                                        #####\n\n\n\n\n                              #\n                           # #\n                          #@ #\n                          ###\n                         #\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","#ef4444"]],"girl":[["                          .+                           ...---===++=\n                         : +%=:.:...       ...--++**%%@@@@@@@@@@@@@\n                 :::--++#@+ +%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n::=====+*####%@@@@@@@@@@#-..:+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n#@@@@@@@@@@@@@@@@@@@@@@@  :-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n+@@@@@@@@@@@@@@@@@@@@@@@%***%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%###%@@@@@@@@@@@@@@@@@@-\n  #@@@@@@@@@@@@@@@@#+++*%@@@@@@@@@@@@#=. ... .-*@@@@@@@@@@@@@%-\n  .%@@@@@@@@@@@@@@- :=-. :*@%%@@%@@#*  +%@@@%*- .*@@@@@@@@@%=.\n   .%@@@@@@@@@@@%. +@@@@#. =%%#@%%@%: +@@@@@@@@%- -@@@@@@@#-\n    .*@@@@@@@@@@: *@@@@@*=--%%*@%#%%#=@%+#@@@@@@@+ :@@@@*:\n      .=#@@@@@@* =@@@@#: .##%%*##***#%@. .#@@@@@@@+ +%#.\n       -..=*%@@=.@@@@@#  -@**********##+=.#@@@@@@@@::%+\n        -%*- +@-.@@@@@@%+*:#####*##%@%*:*@@@@@@@@@% +%=--.\n        =+: -%%* +@@@@@@+ =#@@=:  -@@@@# :=#@@@@@@#-#%@@+\n        #- =%@%#*.*@@@@*: *@@@@#+*@@@@@@+=+=%@@@@@@%@@#-\n       .%@%-.-=##%@@@@@@**@@@@@@@@@@@@@@@@@@@@@@@@@@+.\n       :@@@+ -##%%@@@@@@@@@@@@@%-:-%@@@@@@@@@@@@@@@@%:\n       -@@@*.-#%@@@@@@@@@@@@@@@- - -@@@@@@@@@@@@@@@%**.\n       =@@@@@+-.:=*%@@@@@@@@@@@-+@+:%@@@@@@@@@@@#+:\n       =@@@@@@@@#*-.+%@@@@@@@@@@@@@@@@@@@@@@%=-.\n       =@@@@@@@@@@@%:.%@@@@@@@@@@@@@@@@@@@@@%*\n       :@@@@@@@@@@@@@-.#@@@@@@@@@@@@@@@@@@@@@@=\n       .%@@@@@@%:.:::: .%@@@@@@@@@@@@@@@@@@@@@@.\n        *@@@@@@@= =@@@%#@@@@@@@@@@@@@@@@@@@@@@@*\n        :@@@@@@@@*.:%@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n         -@@@@@@@@%.:%@@@@@@@@@@@@@@@@@@@@@@@@@@%\n          =@@@@@@*-..=@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n    .**+:  +@@@@+ :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n     *@@@%*#@@@@%-..%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.\n      #@@@@@@@@@@@=:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n      :@@@@@@@@@@@ +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n       #@@@@@@@@@* #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.\n     =%@@@@@@@@@@:.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n   .*@@@@@@@@@@@% +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n  :%@@@@@@@@@@@@+ %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.\n -@@@@@@@@@@@@@@.:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n:@@@@@@@@@@@@@@# *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n#@@@@@@@@@@@@@@= %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n*@@@@@@@@@@@@@@= @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n :+#@@@@@@@@@@@= %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n     .=*********:*#######%%%%%%%%%%%%%%%%%@@@@@@@@@@@@@@@@*","#f4f4f5"]],"fine":[["      -:                                            :**\n     :@@+                                         -#@@@=\n     %@@@#.                                     :#@@@@@@.\n    +@@@@@%:                                  .*@@@@@@@@+\n   -@@@@@@@@-                                -%@@@@@@@@@@.\n   #@@@@@@@@@+                              *@@@@@@@@@@@@-\n  :@@@@@@@@@@@#.        ***+-.            .#@@@@@@@@@@@@@*\n  *@@@@@@@@@@@@%:       +@@@@@#=.         #@@@@@@@@@@@@@@#\n  %@@@@@@@@@@@@@%-       #@@@@@@@+.      *@@@@@@@@@@@@@@@%\n .@@@@@@@@@@@@@@@@+      .%@@@@@@@@+.   =@@@@@@@@@@@@@@@@@\n :@@@@@@@@@@@@@@@@@*    .=%@@@@@@@@@%-.:@@@@@@@@@@@@@@@@@@\n -@@@@@@@@@@@@@@@@=  .=#@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n =@@@@@@@@@@@@@@@#    ..     #@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n -@@@@@@@@@@@@@@@@%##########@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n  %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n  =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n   %@@@@=======--------*@@@@@@@@@-...............%@@@@@+\n   :@@@%-:  :--.       +@@@@@@@@@:       :**- .**@@@@@=\n    :%@@@= :@@@=       +@@@@@@@@@:       :@@%  #@@@@+.\n     .#@@: *@@@-       *@@@@@@@@@:       :@@@- *@@%.\n      .@@. #@@@=       #@@@@@@@@@-       -@@@= +@@@%@@%%+\n-@%%##%@@: +@@@*       %@@@@@@@@@+       +@@@- +@@@@@@#:\n .+@@@@@@* .@@@@-     +@@@%%@@@@@@=     -@@@%  #@@@@%-\n   .+@@@#*+*@@@@@#*+*%@@@.   -@@@@@%###%@@@#+++=*@@*\n    :%=   -= +@@@@@@@@@@@%####@@@@@@@@@@@*      +@@%-\n   :@+       #@@@@@@@@@@@@#+*#@@@%--%@@@@+ =   %@@@@@+\n   %@@@@+=*@@@@@@@@@@=-*+:     ..  :%@@@@@@@##@@@@@@@@#\n  =@@@@@%@@@@@@@@@@@@=.       -*+*#@@@@@@@@@@%*+**##*+=.\n   ...    :=#@@@@@@@@@@@@-    #@@@@@@@@@@@#+:\n              :=*%@@@@@@@@+  *@@@@@@@%+-:\n                   .:--*@@@@@@@@@@@@@%.\n                -**+==-*@@@@@@@@@@@@@@%-\n                 .*@@@@@@@@@@@@@@@@@@@@@+\n                   .#@@@@@@@@@@@@@@@@@@@@*\n                   :%@@@@@@@@@@@@@@@@@@@@@*\n                 .+@@@@@@@@@@@@@@@@@@@@@@@@=\n                  ...%@@@@@@@@@@@@@@@@@@@@@@:\n                    .@@@@@@@@@@@@@@@@@@@@@@@#\n                    #@@@@@@@@@@@@@@@@@@@@@@@@.\n                   -@@@@@@@@@@@@@@@@@@@@@@@@@=\n                   *@@@@@@@@@@@@@@@@@@@@@@@@@*","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n       #@@  #                             #@@#@#\n      ###@@##                             # @@#\n                           ##\n                         #@@@@\n                          @@@@\n                           ##\n\n\n\n\n\n\n\n\n\n\n","#ef4444"]],"neither":[["      -:                                            :**\n     :@@+                                         -#@@@=\n     %@@@#.                                     :#@@@@@@.\n    +@@@@@%:                                  .*@@@@@@@@+\n   -@@@@@@@@-                                -%@@@@@@@@@@.\n   #@@@@@@@@@+                              *@@@@@@@@@@@@-\n  :@@@@@@@@@@@#.        ***+-.            .#@@@@@@@@@@@@@*\n  *@@@@@@@@@@@@%:       +@@@@@#=.         #@@@@@@@@@@@@@@#\n  %@@@@@@@@@@@@@%-       #@@@@@@@+.      *@@@@@@@@@@@@@@@%\n .@@@@@@@@@@@@@@@@+      .%@@@@@@@@+.   =@@@@@@@@@@@@@@@@@\n :@@@@@@@@@@@@@@@@@*    .=%@@@@@@@@@%-.:@@@@@@@@@@@@@@@@@@\n -@@@@@@@@@@@@@@@@=  .=#@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n =@@@@@@@@@@@@@@@#    ..     #@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n -@@@@@@@@@@@@@@@@%##########@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n  %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n  =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-\n   %@@@@=======--------*@@@@@@@@@-...............%@@@@@+\n   :@@@%-:  :--.       +@@@@@@@@@:       :**- .**@@@@@=\n    :%@@@= :@@@=       +@@@@@@@@@:       :@@%  #@@@@+.\n     .#@@: *@@@-       *@@@@@@@@@:       :@@@- *@@%.\n      .@@. #@@@=       #@@@@@@@@@-       -@@@= +@@@%@@%%+\n-@%%##%@@: +@@@*       %@@@@@@@@@+       +@@@- +@@@@@@#:\n .+@@@@@@* .@@@@-     +@@@%%@@@@@@=     -@@@%  #@@@@%-\n   .+@@@#*+*@@@@@#*+*%@@@.   -@@@@@%###%@@@#+++=*@@*\n    :%=   -= +@@@@@@@@@@@%####@@@@@@@@@@@*      +@@%-\n   :@+       #@@@@@@@@@@@@#+*#@@@%--%@@@@+ =   %@@@@@+\n   %@@@@+=*@@@@@@@@@@=-*+:     ..  :%@@@@@@@##@@@@@@@@#\n  =@@@@@%@@@@@@@@@@@@=.       -*+*#@@@@@@@@@@%*+**##*+=.\n   ...    :=#@@@@@@@@@@@@-    #@@@@@@@@@@@#+:\n              :=*%@@@@@@@@+  *@@@@@@@%+-:\n                   .:--*@@@@@@@@@@@@@%.\n                -**+==-*@@@@@@@@@@@@@@%-\n                 .*@@@@@@@@@@@@@@@@@@@@@+\n                   .#@@@@@@@@@@@@@@@@@@@@*\n                   :%@@@@@@@@@@@@@@@@@@@@@*\n                 .+@@@@@@@@@@@@@@@@@@@@@@@@=\n                  ...%@@@@@@@@@@@@@@@@@@@@@@:\n                    .@@@@@@@@@@@@@@@@@@@@@@@#\n                    #@@@@@@@@@@@@@@@@@@@@@@@@.\n                   -@@@@@@@@@@@@@@@@@@@@@@@@@=\n                   *@@@@@@@@@@@@@@@@@@@@@@@@@*","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n       #@@  #                             #@@#@#\n      ###@@##                             # @@#\n                           ##\n                         #@@@@\n                          @@@@\n                           ##\n\n\n\n\n\n\n\n\n\n\n","#ef4444"]],"sure":[["                                    +:\n                                  .#@-\n                                 -%@@:\n                               :#@@@@:                       .:=*%@\n                             .+@@@@@@.                  .:=+****%@@\n**+=-:.                     =%@@@@@@%                           =@%\n%@@@@@@@%#+=-:.           -%@@@@@@@@*  -+*#******+=--::--==+.  :%@#\n#@@@@@@@@@@@@@@@%*+-:   .*@@@@@@@@@@@%%@@@@@@@@@@@@@@@@@@@@-  -@@@+\n#@@@@@@@@@@@@@@@@@@@+  :%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.  +@@@@-\n+@@@@@@@@@@@@@@@@@@%  :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=  :#@@@@@.\n:@@@@@@@@@@@@@@@@@@+  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+. .+@@@@@@#\n %@@@@@@@@@@@@@@@@@+ -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=. :+%@@@@@@@+\n +@@@@@@@@@@@@@@@@@%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##%@@@@@@@@@@:\n .%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n  =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n   %@@@@@@@@@@@@@@@@@@#***#%@@@@@@@@@@@@@@@+-:..:=*@@@@@@@@@@@@@:\n   :@@@@@@@@@@@@@@@*-       :*@@@@@@@@@@@#.  .-:   .+@@@@@@@@@@#\n    =@@@@@@@@@@@@%:  -*%@%*-  -@@@@@@@@@#   .-#@@+.  -@@@@@@@@@-\n     +@@@@@@@@@@#.    .+@@@@+  =@@@@@@@@.      =@@@-  *@@@@@@@%\n      *@@@@@@@@@.       -@@@@- :@@@@@@@%        #@@@- =@@@@@@@=\n      .%@@@@@@@+         *@@@%:+@@@@@@@@-       =@@@@.=@@@@@@#\n       .%@@@@@@=         -@@@@@@@@@@@@@@:       -@@@@-=@#::.\n        .%@@@@@=          @@@@@@@@@@@@@@:       +@@@@%%@%==-==+*.\n         .--@@@#          @@@@@@@@@@@@@@+      .%@@@@@@@@@@@@@%:\n          .=@@@@@*       :@@@@@@@@@@@@@@%:     *@@@@@@@@@@@@@@:\n     .+*#%@@@@@@@@+     .#@@@@@@@@@@@@@:=@+-:-*@@@@@@@@@@@@@%:\n      .+@@@@@@@@@@@#-:-=%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%:\n        .+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n           -*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n             %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n            -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%\n            %@@@@@@@@@@@@@@@@@@@@@@@*:::-@@@@@@@@@@@@@@@@@@-\n           -@@@@@@@@@@@@@@@@@@@@@@@@%###%@@@@@@@@@@@@@@@@@@%\n           *@@@@@@@%%###%%@@@@@@@@@@@@@@@@@*++*+=-:.    .:=+:\n           %#+=-.     .:-+@@@@@@@@@@@@@@@@%-.\n              .-=  =%@@@@@@@@@@@@@@@@@@@@@@@@@%*++:\n            :%@@* .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n             -@@: *@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n              -% .@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n               . +@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n                 -+*#%@@@@@@@@@@@@@@@@@@@@@@@@*\n                        .:-=+*#%@@@@@@@@@@@@@@@=\n                                 .:-=+*#%@%#####:","#f4f4f5"]],"serious":[["-@@%%#*+==-:..        :+==:.\n=@@@@@@@@@@@@@%#*=:   .@@@@@%#*=-:.                              ..:----\n*@@@@@@@@@@@@@@@@@@@-  *@@@@@@@@@@@@#+-                 .-=+*#%@@@@@@@@@*\n#@@@@@@@@@@@@@@@@@@@%  .%@@@@@@@@@@@@@@%+.         :=*#@@@@@@@@@@@@@@@@@%\n%@@@@@@@@@@@@@@@@#*++.  :#@@@@@@@@@@@@@@@@+    :+#@@@@@@@@@@@@@@@@@@@@@@%\n%@@@@@@@@@@@@@*:          #@@@@@@@@@@@@@@@@#   #@@@@@@@@@@@@@@@@@@@@@@@@#\n@@@@@@@@@@@#-    :+#%%#+==%@@@@@@@@@@@@@@@@@*  +@@@@@@@@@@@@@@@@@@@@@@@@+\n%@@@@@@@@#-   .+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@. +@@@@@@@@@@@@@@@@@@@@@@@@-\n#@@@@@@@=   :*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**#@@@@@@@@@@@@@@@@@@@@@@@@.\n*@@@@@#.  .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n=@@@@%   -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n:@@@@%   +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n %@@@@#.  -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n *@@@@@%:   -*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n :@@@@@@@+.        @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n  *@@@@@@@@%*+++++*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n  .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n   =@@@@@@@@@@@@@@@@@%#********#@@@@@%%%%@@@@@@@@@@@@%%%@@@@@%%%%%@+\n    *@@@@@@@@@@@*..            =@@@@%      .....        @@@%.\n     =@@#+=----+#===+:         =@@@@@           -++++++*@@@%--+*+-:\n      ..    .::-@@@@@+         =@@@@@.          #@@@@@@@@@@@@@@@@@@%*-\n        .=#@@@@+=*@@@%.       .%@@@@@#         +@@@@@@@@@@@@@@@@@@@@@@@*.\n      :*@@@@@@@: .%@###+-:::-+@@@@@@@@%*====+*@@@@+ -%%%%**@@@@@@@@@@@@*.\n    .#@@@@@@@@@=  :   .  *@@%%@@@@@@@@+--%@@@@@%+    =  .  %@@@@@@@@@#:\n     =%@@@@@@@@@         #@. .@@%##@@@=  =@@@@%           .@@@@@@@%*-\n       =#@@@@@@@:      :#@%  :%#.  :+#=  =@@@@%==+-      .#@@@@=:.\n         .:-==@@@%:  .+%@@%.             *@@@@@@@@#=.   =%@@@@@=.\n              @@@@@+.   :+%%+====*%#***#@@@@@@%*-.   .=%@@@@@@@@@=\n            +@@@@@@@@*-    .-=*#%%@@@@@%%#*=-.       -@@@@@@@@@@@@-\n           =@@@@@@@@@@#  ::                           :#@@@@@@@@@@*\n           %@@@@@@@@@%.  *@*                            .-+##%%%%#+\n           @@@@@@@@@+.  =@@#\n           -++*#*+-.    ===-\n                        ...\n                  +*%%@@@@@@%*=            :-\n                  =@@@@@@@@@@@=         *@@@@#.\n                   :*@@@@@@@@@.         #@@@@@@-\n                     .=#@@@@@@.         #@@@@@@@+\n                        .-@@@@-        .%@@@@@@@@*\n                        .:@@@@@=:.....=%@@@@@@@@@@#.\n                     :+%@@@@@@@@@@@@@@@@@@@@@@@@@@@#.\n                   :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#\n                    .:=*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                   #\n                   #@@ ##                        #@@# #@\n                 #@@@@@@#                      #@@#@#@@#\n                 ##  ##                            ###\n\n\n\n\n                             #@@@@   #@@@@@@@\n                             #@@@@   #@@@@@@@\n                              @@@@   #@@@@@@@\n                                #@    @@@@##\n\n\n\n\n\n\n\n\n","#ef4444"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                   @\n                                   @\n                                   @\n                                   @\n\n                                 @@@@@\n                                @@@@@@\n                                @@@@@@\n                                 @@@@\n\n\n\n","#facc15"]],"knew":[["       +-                                                           =##-\n      =@@%*:                                                     -*%@@@%.\n     .@@@@@@*:                       .                        .=%@@@@@@@*\n     *@@@@@@@@+.                     .#-.                    +@@@@@@@@@@%\n    :@@@@@@@@@@@+                     =@@+                 =%@@@@@@@@@@@@:\n    +@@@@@@@@@@@@@-      .:--=+++--.   *@@%-             :#@@@@@@@@@@@@@@-\n    %@@@@@@@@@@@@@@*:  :%@@@@@@@@@@@%+-#@@@@=           =@@@@@@@@@@@@@@@@*\n   :@@@@@@@@@@@@@@@@@*. .*@@@@@@@@@@@@@@@@@@@*        -%@@@@@@@@@@@@@@@@@*\n   +@@@@@@@@@@@@@@@@@@@+  -@@@@@@@@@@@@@@@@@@@#.    .+@@@@@@@@@@@@@@@@@@@*\n  .@@@@@@@@@@@@@@@@@@@@@%++@@@@@@@@@@@@@@@@@@@@%:   *@@@@@@@@@@@@@@@@@@@@*\n  -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%  +@@@@@@@@@@@@@@@@@@@@@+\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+*@@@@@@@@@@@@@@@@@@@@@@:\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.\n  -@@@@@@@@=--++*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#*+------=@@@@@@@@@@@@@+\n   #@@@@@@%.       :-=+%@@@@@@@@@@@@@@@@@@@#=.            #@@@@@@@@@@%\n   :@@@@@@@@%%%#=:.     .:=%@@@@@@@@@@@@@-       .::-----+@@@@@@@@@@%.\n    +@@@@@@@@@@@@@@#*+.     %@@@@@@@@@@@%      :*#@@@@@@@@@@@@@@@@@%.\n     +@@@@@@@@@@@%#+:     :*@@@@@%%%@@@@@+-.        :=**%@@@@@@@@%*.\n      :*@@@@@%*-:      .-#@@@#-.    -%@@@@@@#*=:         :#@@@@=.   ::=+=\n       :#@@@@.     .-=*@@@@@@#--=++++%@@@@@@@@@@%*=.      -@@@@++*%@@@@+\n =::::..:@@@@#==+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#=   =@@@@@@@@@%+.\n #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=     @+   %@@:\n  *@@@@@%+ +%@@%#%@@@@@@@@@@@@@%+::+@@@@@@% -@@@@@@@@**%+     *@@@@.\n   -%@*     #*   *@@@@@@**@@@#=     .-+*#*: :@@@@@@@@@@@+   #@@@@@@@:\n     -#+*%+    +%@@@@@@#  =*-             .=#@@@@@@@@@@@@@@@@@@@@@@@%\n     .@@@@%***@@@@@@@@@@*-..              %@@@@@@@@@@@@@@@@@@@@@@@@@@+\n     *@@@@@@@@@@@@@@@@@@@@@@+            .@@@@@@@@@@@@@@@@@@@@@@@@@@@@:\n    =@@@@@@@@@@@@@@@@@@@@@@@%.           :@@@@@@@@@@@@@@@@@@@#::=*++++.\n   :@@@@@@@@@@@@@@@@@@@@@@@@@#           :@@@@@@@@@@@@@@@@@%-\n   *@%*+++*@#.:*@@@@@@@@@@@@@@-          =@@@@@@@@@@@@@@@#-\n   -       .:   .+#%@@@@@@@@@@@-         #@@@@@@@@@@#*=:\n                ..  .=#@@@@@@@@@=       :@@@@@@@%-.\n                -@@*-  .*@@@@@@@@*-...-+@@@@@@%%*\n                 =@@@%-::#%@@@@@@@@@@@@@@@@@@@@@%+.\n                  .%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-\n                   +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n                 =%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*\n               :%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.\n              =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#","#f4f4f5"],["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                        ##\n                                                      @@#@@  #@\n          #                                              @@#@#\n       #@@@@  #@#                                        ###\n           @@@#\n\n\n\n\n\n                                   #@@@#\n                                   @@@#\n\n\n\n\n\n\n","#ef4444"]]};
+        function bkPicture(id) {
+            return [bkArt[id] || [[catWhite, '#f4f4f5'], [catPink, '#f0828c']], 8];
+        }
+        // answers as clickable words, plus the invite link where the story hands it out
+        function bkControls(node) {
+            const list = document.getElementById('term-list');
+            if (node.link) {
+                const a = list.appendChild(document.createElement('a'));
+                a.href = bkInvite; a.target = '_blank'; a.rel = 'noopener';
+                a.className = 'underline text-[#7bade2] hover:text-white justify-self-start';
+                a.textContent = bkInvite;
+            }
+            if (!node.choices) return;
+            const row = list.appendChild(document.createElement('div'));
+            row.className = 'flex flex-wrap gap-x-5 gap-y-1 mt-2';
+            Object.keys(node.choices).forEach(choice => {
+                const button = row.appendChild(document.createElement('button'));
+                button.type = 'button';
+                button.className = 'text-[#98e8c1] hover:text-white transition-colors';
+                button.textContent = '[ ' + choice + ' ]';
+                button.addEventListener('click', () => termRun(choice));
+            });
+        }
+        function bkLines(node) {
+            const glue = text => text.replace(/ (:3|\^\^)/g, '\u00a0$1');
+            return [node.say, node.then].filter(Boolean).map((text, i) => [glue(text), '', i ? '' : 'Boykisser', '#f9a8d4']);
+        }
+        const bkOverArt = `             <i class="bk-spark" style="animation-delay:-1.8s">*</i>                      <i class="bk-spark" style="animation-delay:-1.8s">+</i>                             <i class="bk-spark" style="animation-delay:-0.4s">+</i>                          <i class="bk-spark" style="animation-delay:-0.9s">+</i>                  
+                            <i class="bk-spark" style="animation-delay:-0.7s">*</i>                                                      <i class="bk-spark" style="animation-delay:-0.4s">+</i>                            
+    <i class="bk-spark" style="animation-delay:-0.9s">+</i>                                                <i class="bk-spark" style="animation-delay:-0.1s">+</i>                                                          
+                                                             <i class="bk-spark" style="animation-delay:-0.4s">*</i>       <i class="bk-spark" style="animation-delay:-1.2s">*</i>                                          
+                     <i class="bk-spark" style="animation-delay:-0.8s">+</i>       <i class="bk-spark" style="animation-delay:-1.9s">+</i>           <i class="bk-spark" style="animation-delay:-0.1s">+</i>                                                         <i class="bk-spark" style="animation-delay:-0.9s">+</i>         <i class="bk-spark" style="animation-delay:-1.9s">+</i>  
+                                                                                                                
+        ########    ######    ##      ##  ##########          ######    ####  ####  ##########  ########        
+      ####        ####  ####  ####  ####  ####              ####  ####  ####  ####  ####        ####  ####      
+      ####        ####  ####  ##########  ####              ####  ####  ####  ####  ####        ####  ####      
+      ####  ####  ##########  ##  ##  ##  ########          ####  ####  ####  ####  ########    ########        
+      ####    ##  ####  ####  ##      ##  ####              ####  ####  ####  ####  ####        ########        
+      ####    ##  ####  ####  ##      ##  ####              ####  ####    ######    ####        ####  ####      
+        ########  ####  ####  ##      ##  ##########          ######        ##      ##########  ####  ####      
+                                                                                                                
+  <i class="bk-spark" style="animation-delay:-1.8s">+</i>                                                                                    <i class="bk-spark" style="animation-delay:-1.0s">+</i>              <i class="bk-spark" style="animation-delay:-0.5s">+</i>        <i class="bk-spark" style="animation-delay:-1.3s">+</i>
+                   <i class="bk-spark" style="animation-delay:-1.0s">+</i>         <i class="bk-spark" style="animation-delay:-0.8s">+</i>                                              <i class="bk-spark" style="animation-delay:-1.0s">*</i>                                   
+                                      <i class="bk-spark" style="animation-delay:-0.6s">+</i>                                                                         
+           <i class="bk-spark" style="animation-delay:-1.8s">+</i>                                                   <i class="bk-spark" style="animation-delay:-0.4s">+</i>                                 <i class="bk-spark" style="animation-delay:-1.6s">*</i>       <i class="bk-spark" style="animation-delay:-0.1s">+</i>      
+                   <i class="bk-spark" style="animation-delay:-0.6s">+</i>                          <i class="bk-spark" style="animation-delay:-0.2s">+</i>                                 <i class="bk-spark" style="animation-delay:-0.1s">+</i>                               `;
+        // scrambles into place like the other ASCII art, then keeps glitching in short bursts
+        function bkGlitch(art) {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT), parts = [];
+            while (walker.nextNode()) {
+                const node = walker.currentNode, text = node.data;
+                parts.push({ node, text, at: Array.from(text, () => 100 + Math.random() * 700) });
+            }
+            const random = () => noise[Math.floor(Math.random() * noise.length)];
+            const start = performance.now();
+            let last = 0;
+            (function frame(now) {
+                if (!art.isConnected) return;
+                const age = now - start;
+                if (age - last > 50) {
+                    last = age;
+                    const burst = age > 800 && (age - 800) % 1500 > 1250;
+                    parts.forEach(({ node, text, at }) => {
+                        node.data = Array.from(text, (ch, i) => {
+                            if (ch === '\n') return ch;
+                            if (age < at[i]) return ch === ' ' && Math.random() > .12 ? ch : random();
+                            return burst && ch === '#' && Math.random() < .12 ? random() : ch;
+                        }).join('');
+                    });
+                    art.style.transform = burst ? `translateX(${Math.round(Math.random() * 10 - 5)}px)` : '';
+                }
+                termFrame = requestAnimationFrame(frame);
+            })(start);
+        }
+        // game over shows at once, then throws you out
+        function bkOver(reason) {
+            const out = document.getElementById('term-out'), screen = document.createElement('div');
+            screen.className = 'flex-1 h-full flex flex-col items-center justify-center gap-2 md:-mr-14';
+            const art = screen.appendChild(document.createElement('pre'));
+            art.setAttribute('role', 'img');
+            art.setAttribute('aria-label', 'Game over');
+            art.style.cssText = 'font-size:min(14px, calc((100vw - 5.5rem) / 68));line-height:1.07';
+            // letter rows run yellow, orange, red from top to bottom
+            art.innerHTML = bkOverArt.split('\n').map((line, i) => `<span style="color:${i < 8 ? '#facc15' : i < 11 ? '#f97316' : '#dc2626'}">${line}</span>`).join('\n');
+            const add = (tag, parent, className) => { const el = parent.appendChild(document.createElement(tag)); el.className = className; return el; };
+            const row = add('div', screen, 'flex flex-wrap justify-center items-baseline gap-x-5 gap-y-1 text-sm text-center');
+            const why = add('span', row, 'text-zinc-200'), count = add('span', row, 'text-zinc-500'), quit = add('button', row, 'text-[#98e8c1] hover:text-white');
+            why.textContent = reason;
+            quit.type = 'button';
+            quit.textContent = '[ back ]';
+            quit.addEventListener('click', () => termRun('back'));
+            cancelAnimationFrame(termFrame);
+            out.replaceChildren(screen);
+            bkGlitch(art);
+            let left = 5;
+            const tick = () => {
+                if (!left) { bkGo('exit'); return; }
+                count.textContent = 'returning in ' + left--;
+                bkLater(tick, 1000);
+            };
+            tick();
+        }
+        function bkGo(id) {
+            clearTimeout(bkTimer);
+            if (id === 'exit') { bkStop(); termRun('os'); return; }
+            const node = bkStory[id], [layers, size] = bkPicture(id);
+            bkNode = id;
+            document.getElementById('term-in').placeholder = 'type or click an answer';
+            if (node.end) { bkOver(node.say); return; }
+            const tell = () => {
+                termShow(layers, id === 'start' ? [['meow :3', '#f9a8d4'], ...bkLines(node)] : bkLines(node), size, true);
+                bkControls(node);
+            };
+            tell();
+            // let the line be typed and read, then run the test
+            if (node.scan) bkLater(() => {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) bkGo(node.scan);
+                else bkScan(layers, size, () => bkGo(node.scan));
+            }, node.say.length * 18 + 2000);
+        }
+        // "Scanning... 99% in denial", then it glitches at 100%
+        function bkScan(layers, size, done) {
+            termShow(layers, [['', '#98e8c1']], size);
+            const line = document.querySelector('#term-list > div span');
+            const bar = (n, word) => 'Scanning... [' + '#'.repeat(Math.round(n / 5)).padEnd(20, '.') + '] ' + n + '% ' + word;
+            let n = 0, glitch = 0;
+            const count = () => {
+                n = Math.min(99, n + 3);
+                line.textContent = bar(n, 'in denial');
+                bkLater(n < 99 ? count : wobble, n < 99 ? 60 : 900);
+            };
+            const wobble = () => {
+                line.textContent = bar(100, Array.from('in denial', () => noise[Math.floor(Math.random() * noise.length)]).join(''));
+                line.style.color = glitch % 2 ? '#ff6b6b' : '#98e8c1';
+                if (++glitch < 12) bkLater(wobble, 70);
+                else { line.textContent = bar(100, 'in Daniel'); line.style.color = '#ff6b6b'; bkLater(done, 1800); }
+            };
+            bkLater(count, 900);   // after the screen has finished decoding
+        }
+        function termRun(command) {
+            const words = termWords[currentLang], groups = Object.entries(translations[currentLang].stackData);
+            const typed = command.trim().toLowerCase(), name = { software: 'os', skills: 'hardware' }[typed] || typed, index = ['os', 'hardware', 'creative', 'rig', 'gear'].indexOf(name);
+            if (!name) return;
+            if (bkNode) {
+                const choices = bkStory[bkNode].choices || {}, answer = name.replace('’', "'");
+                if (Object.hasOwn(choices, answer)) { bkGo(choices[answer]); return; }
+                // a tab or another command leaves the game; anything else is just not an answer
+                if (!['os', 'hardware', 'creative', 'rig', 'gear', 'music', 'favorites', 'ls', 'help', 'whoami', 'clear', 'meow'].includes(name)) return;
+                bkStop();
+            }
+            document.querySelectorAll('#term-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cmd === (name === 'favorites' ? 'music' : name)));
+            if (name === 'music' || name === 'favorites') { musicShow(name === 'favorites'); return; }
+            if (name === 'flowers') for (let i = 0; i < 4; i++) setTimeout(() => document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: innerWidth / 2, clientY: innerHeight / 2 })), i * 200);
+            if (name === 'edelweiss') for (let i = 0; i < 5; i++) document.querySelector('main h2').click();
+            const out = document.getElementById('term-out'), mint = '#98e8c1', flower = () => [[termPicture('flower', 'edelweiss'), mint]];
+            const page = name === 'neofetch' ? 0 : index;
+            if (page > -1) {
+                // like neofetch: logo on the left, facts on the right, one label colour per page
+                const labels = {
+                    en: [['PC', 'Laptop', 'Phone', 'Tablet', 'Watch', 'Browser', 'Security'], ['Build', 'Repair', 'Cables', 'Setup', 'Network'], ['Video', 'Stream', 'Art', 'Photo', 'Code', 'IDE']],
+                    de: [['PC', 'Laptop', 'Handy', 'Tablet', 'Uhr', 'Browser', 'Sicherheit'], ['Bau', 'Reparatur', 'Kabel', 'Einrichtung', 'Netzwerk'], ['Video', 'Stream', 'Kunst', 'Foto', 'Code', 'IDE']]
+                }[currentLang][page];
+                // pages 0-2 are skill lists, 3 and 4 are the PC parts and the gear
+                const parts = Object.values(translations[currentLang].setupData)[page - 3];
+                const rows = parts ? parts.map(i => [i.val, i.label]) : groups[page][1].map((v, i) => [v, labels[i]]);
+                const accent = ['#7bade2', '#c4a7ff', '#fdba74', '#ff8a8a', '#fde68a'][page];
+                termShow([[txaoMark, markColour]], [['nick@txao', mint], ['---------', '#71717a'], ...rows.map(([v, label]) => [v, '', label, accent])], 9);
+            }
+            else if (name === 'ls') termShow(flower(), groups.flatMap(g => g[1]).map(s => [s]));
+            else if (name === 'help') termShow(flower(), words.help.split('\n').flatMap(s => s.split(': ')).map(s => [s]));
+            else if (name === 'whoami') termShow(flower(), words.who.split('. ').map(s => [s.replace(/\.$/, '')]));
+            else if (name === 'meow') bkGo('start');
+            else if (name === 'clear') termShow([], []);
+            else if (name === 'flowers' || name === 'edelweiss') termShow(flower(), [['*  *  *', mint]]);
+            else if (name.startsWith('sudo')) termShow([], [['nice try.', '#ff6b6b']]);
+            else termShow([], [[name + ': ' + words.unknown]]);
+        }
         function renderTechStack() {
-            const t = translations[currentLang];
-            const container = document.getElementById('tech-stack-grid');
-            container.innerHTML = Object.entries(t.stackData).map(([group, skills]) => `
-                <div class="glass-box rounded-xl p-4 border border-white/5 flex flex-col justify-start">
-                    <h4 class="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-3">${group}</h4>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${skills.map(skill => `
-                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-semibold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-all cursor-default">
-                                ${skill}
-                            </span>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
+            document.getElementById('term-in').placeholder = termWords[currentLang].hint;
+            document.querySelectorAll('#term-tabs button').forEach((b, i) => b.textContent = termWords[currentLang].labels[i]);
+            document.fonts.load("15px 'JetBrains Mono'").finally(() => termRun('os'));
         }
-
-        function renderSetup() {
-            const t = translations[currentLang];
-            const tabContainer = document.getElementById('setup-tabs');
-            const itemsGrid = document.getElementById('setup-items-grid');
-            const currentCat = t.setupCategories[activeSetupTab];
-
-            tabContainer.innerHTML = t.setupCategories.map((cat, idx) => `
-                <button onclick="setSetupTab(${idx})" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider text-center flex items-center justify-center transition-all duration-200 ${idx === activeSetupTab ? 'bg-blue-500 text-white shadow-lg' : 'text-zinc-400 hover:text-white'}">
-                    ${cat}
-                </button>
-            `).join('');
-
-            const items = t.setupData[currentCat] || [];
-            itemsGrid.innerHTML = items.map(item => `
-                <div class="glass-box rounded-xl p-3.5 flex flex-col justify-between border border-white/5">
-                    <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500 mb-1">${item.label}</span>
-                    <span class="text-xs font-black italic uppercase text-white truncate">${item.val}</span>
-                </div>
-            `).join('');
-        }
-
-        function setSetupTab(idx) {
-            activeSetupTab = idx;
-            renderSetup();
-        }
-
-        async function fetchGallery() {
-            try {
-                const res = await fetch(GITHUB_GALLERY_API);
-                if (!res.ok) throw new Error("Could not load gallery repository");
-                const files = await res.json();
-                
-                const validExtensions = ['.webp', '.jpg', '.jpeg', '.png', '.avif'];
-                galleryImages = files
-                    .filter(f => f.type === 'file' && validExtensions.some(ext => f.name.toLowerCase().endsWith(ext)))
-                    .map(f => f.download_url || `${GITHUB_GALLERY_RAW}/${f.name}`);
-            } catch (err) {
-                console.error("Gallery fetch failed:", err);
-            }
-        }
-
-        async function initGalleryLoad() {
-            isGalleryLoaded = true;
-            visibleImageCount = INITIAL_BATCH_COUNT;
-            document.getElementById('gallery-unloaded').classList.add('hidden');
-            document.getElementById('gallery-grid').classList.remove('hidden');
-            document.getElementById('gallery-bottom-actions').classList.remove('hidden');
-            
-            if (galleryImages.length === 0) {
-                await fetchGallery();
-            }
-            renderGallery();
-        }
-
-        function unloadGallery() {
-            isGalleryLoaded = false;
-            imageQueue = [];
-            isProcessingQueue = false;
-
-            const grid = document.getElementById('gallery-grid');
-            grid.innerHTML = '';
-            grid.classList.add('hidden');
-            
-            document.getElementById('gallery-bottom-actions').classList.add('hidden');
-            document.getElementById('gallery-unloaded').classList.remove('hidden');
-        }
+        document.querySelectorAll('#term-tabs button').forEach(b => b.addEventListener('click', () => termRun(b.dataset.cmd)));
+        document.getElementById('term-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const input = document.getElementById('term-in');
+            termRun(input.value);
+            input.value = '';
+        });
+        document.getElementById('term-body').addEventListener('click', () => { if (!matchMedia('(pointer: coarse)').matches && !String(getSelection())) document.getElementById('term-in').focus({ preventScroll: true }); });
 
         function renderGallery() {
-            if (!isGalleryLoaded) return;
-            const t = translations[currentLang];
             const grid = document.getElementById('gallery-grid');
-            const loadMoreBtn = document.getElementById('gallery-load-more');
-            
-            if (galleryImages.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-8 text-zinc-500 font-bold uppercase tracking-widest text-xs">${t.noImages}</div>`;
-                loadMoreBtn.classList.add('hidden');
-                return;
+            // how far each one is turned and shifted, so they look dropped on a table
+            const lie = [[-4, 0], [3, .8], [-2, -.5], [4, .4], [-3, .6], [2, -.4], [-5, .3]];
+            for (let i = grid.children.length; i < galleryShown; i++) {
+                const file = 'IMG_' + galleryFiles[i] + '.webp?v=2';   // raise v when a photo is edited, or browsers keep the old copy
+                const card = grid.appendChild(document.createElement('button'));
+                card.type = 'button';
+                card.className = 'polaroid';
+                card.setAttribute('aria-label', 'Photo ' + (i + 1));
+                card.style.setProperty('--turn', lie[i % lie.length][0] + 'deg');
+                card.style.setProperty('--drop', lie[i % lie.length][1] + 'rem');
+                const img = card.appendChild(document.createElement('img'));
+                img.alt = '';
+                card.classList.toggle('tall', galleryTall.has(galleryFiles[i]));
+                img.onload = () => card.classList.add('in');
+                img.onerror = () => card.classList.add('in');
+                img.dataset.src = '/assets/gallery/thumbs/' + file;
+                gallerySeen.observe(card);
+                card.addEventListener('click', () => openLightbox('/assets/gallery/' + file));
             }
-
-            const activeSlice = galleryImages.slice(0, visibleImageCount);
-            imageQueue = [];
-            isProcessingQueue = false;
-
-            grid.innerHTML = activeSlice.map((imgUrl, idx) => `
-                <div id="gallery-card-${idx}" onclick="openLightbox('${imgUrl}')" class="shimmer-loader break-inside-avoid mb-4 rounded-xl overflow-hidden bg-white/[0.02] border border-white/10 cursor-pointer group relative shadow-md transition-all duration-300 hover:border-blue-500/50 hover:shadow-[0_4px_20px_rgba(59,130,246,0.2)] min-h-[140px] sm:min-h-[180px]">
-                    <img id="gallery-img-${idx}" alt="Gallery capture" class="opacity-0 w-full h-auto block transition-all duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-                </div>
-            `).join('');
-
-            activeSlice.forEach((imgUrl, idx) => {
-                const imgEl = document.getElementById(`gallery-img-${idx}`);
-                const wrapperEl = document.getElementById(`gallery-card-${idx}`);
-                imageQueue.push({ 
-                    imgEl, 
-                    wrapperEl, 
-                    src: getOptimizedThumb(imgUrl),
-                    fallbackSrc: imgUrl
-                });
-            });
-
-            processSequentialQueue();
-
-            if (visibleImageCount < galleryImages.length) {
-                loadMoreBtn.classList.remove('hidden');
-                document.getElementById('gallery-load-more-text').innerText = t.galleryLoadMore;
-            } else {
-                loadMoreBtn.classList.add('hidden');
-            }
+            const de = currentLang === 'de';
+            grid.classList.toggle('open', galleryShown > galleryStart);
+            const more = document.getElementById('gallery-more'), close = document.getElementById('gallery-close');
+            more.textContent = de ? 'Galerie laden' : 'Load gallery';
+            more.classList.toggle('hidden', galleryShown > galleryStart);
+            close.textContent = de ? 'Schlie\u00dfen' : 'Close';
+            close.classList.toggle('hidden', galleryShown === galleryStart);
         }
 
-        function loadMoreImages() {
-            visibleImageCount += BATCH_INCREMENT;
+        document.getElementById('gallery-more').addEventListener('click', () => {
+            galleryShown = galleryFiles.length;
             renderGallery();
-        }
+        });
+        document.getElementById('gallery-close').addEventListener('click', () => {
+            galleryShown = galleryStart;
+            const grid = document.getElementById('gallery-grid');
+            while (grid.children.length > galleryStart) grid.lastChild.remove();
+            renderGallery();
+            document.getElementById('gallery-heading').scrollIntoView({ block: 'start' });
+        });
+        renderGallery();
 
         function openLightbox(src) {
             const modal = document.getElementById('lightbox-modal');
@@ -835,36 +1097,25 @@
             }, 300);
         }
 
-        function updateLiveClock() {
+        // Pressing the clock swaps the time for the difference to the visitor's own time zone
+        let showDiff = false;
+        function diffText() {
             const now = new Date();
-            const timeStr = now.toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
-            document.getElementById('live-time').innerText = `Linz, AT • ${timeStr}`;
+            const at = zone => new Date(now.toLocaleString('en-US', zone ? { timeZone: zone } : undefined));
+            const hours = Math.round((at('Europe/Vienna') - at()) / 60000) / 60;
+            const n = Math.abs(hours), de = currentLang === 'de';
+            if (!hours) return de ? 'Nick hat die gleiche Uhrzeit wie du' : 'Nick is in the same time zone as you';
+            if (de) return `Nick ist ${String(n).replace('.', ',')} ${n === 1 ? 'Stunde' : 'Stunden'} ${hours > 0 ? 'vor' : 'hinter'} dir`;
+            return `Nick is ${n} ${n === 1 ? 'hour' : 'hours'} ${hours > 0 ? 'ahead of' : 'behind'} you`;
         }
 
-        async function fetchWeather() {
-            try {
-                const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=48.3064&longitude=14.2858&current_weather=true");
-                if (!res.ok) return;
-                const data = await res.json();
-                if (data.current_weather) {
-                    const temp = Math.round(data.current_weather.temperature);
-                    document.getElementById('live-weather').innerText = `${temp}°C`;
-                }
-            } catch (e) {
-                document.getElementById('live-weather').innerText = "--°C";
-            }
+        function updateLiveClock() {
+            const text = document.getElementById('clock-text'), de = currentLang === 'de';
+            text.textContent = showDiff ? diffText()
+                : new Date().toLocaleTimeString(de ? 'de-AT' : 'en-US', { timeZone: 'Europe/Vienna', hour: de ? '2-digit' : 'numeric', minute: '2-digit' });
+            text.className = 'block text-right font-display ' + (showDiff ? 'text-xs' : 'text-lg');
         }
-
-        function copyEmail() {
-            const t = translations[currentLang];
-            navigator.clipboard.writeText('mail@thataustrianone.eu').then(() => {
-                const btnText = document.getElementById('email-btn-text');
-                btnText.innerText = t.emailCopied;
-                setTimeout(() => {
-                    btnText.innerText = "Email";
-                }, 2000);
-            });
-        }
+        document.getElementById('clock').addEventListener('click', () => { showDiff = !showDiff; updateLiveClock(); });
 
         function updateLanyardUI(user) {
             if (!user) return;
@@ -886,35 +1137,117 @@
             actPill.innerText = localizedText;
             actPill.className = `text-[10px] sm:text-xs font-bold uppercase tracking-widest ${colorClass} truncate transition-colors duration-300`;
 
-            const art = document.getElementById('spotify-art');
-            const placeholder = document.getElementById('spotify-placeholder');
-            const artWrap = document.getElementById('spotify-art-wrap');
-            const statusText = document.getElementById('spotify-status-text');
-            const title = document.getElementById('spotify-title');
-            const artist = document.getElementById('spotify-artist');
-
-            if (user.listening_to_spotify && user.spotify) {
-                const sp = user.spotify;
-                art.src = sp.album_art_url;
-                art.classList.remove('hidden');
-                placeholder.classList.add('hidden');
-                artWrap.classList.add('animate-vinyl');
-                
-                statusText.innerText = t.nowPlaying;
-                statusText.className = "text-[9px] font-black uppercase tracking-widest text-emerald-400 mb-0.5";
-                title.innerText = sp.song;
-                artist.innerText = sp.artist;
-            } else {
-                art.classList.add('hidden');
-                placeholder.classList.remove('hidden');
-                artWrap.classList.remove('animate-vinyl');
-                
-                statusText.innerText = t.offline;
-                statusText.className = "text-[9px] font-black uppercase tracking-widest text-zinc-500 mb-0.5";
-                title.innerText = t.notPlaying;
-                artist.innerText = "Spotify";
-            }
+            const before = spotifyNow && spotifyNow.song + spotifyNow.artist;
+            spotifyNow = user.listening_to_spotify ? user.spotify : null;
+            // redraw an open Music tab when the song changes
+            if ((spotifyNow && spotifyNow.song + spotifyNow.artist) !== before && document.querySelector('#term-out [data-music="now"]')) musicShow(false);
         }
+
+        // ---- the Music tab: now playing with the cover on the right, or the favorite songs ----
+        // [title, [[artist, artist id]], cover file in /assets/covers, track id]
+        const favoriteSongs = [
+            ['I Wish You Sweet Dreams', [['DVRST', '0XFgyr4jwM0MGeZZW0VzA5']], 'sweet-dreams', '5Z1ekACZsOKrtCR5f5Cfmz'],
+            ['Falling Stars', [['DVRST', '0XFgyr4jwM0MGeZZW0VzA5'], ['polnalyubvi', '3cmfyZ8hRHaN2CO9Qo4j35']], 'falling-stars', '58hw9emZfoHSpmS4RNTBdM'],
+            ['Interference', [['IY', '4QmcFALqmn1nbFPqudlKLL'], ['DVRST', '0XFgyr4jwM0MGeZZW0VzA5']], 'interference', '5ZefWCl49kYQcysnYvYYKO'],
+            ['herons', [['ONDA ANDAR', '2gGvBjb55mnnbQO2gNQSLo']], 'herons', '6Ck9BMuakrS3NGtldASmDr'],
+            ['one way ticket', [['ONDA ANDAR', '2gGvBjb55mnnbQO2gNQSLo']], 'one-way-ticket', '42xMecWO2yqJzGxiAbHcKN'],
+            ['SOLO', [['elox1m', '0wmjDpXCckJ8zVOMWePyKh']], 'solo', '2dCLP99o4ZEuxK3tIMTNae'],
+            ['Катюха', [['whitek3d', '3IWgGXUSjXN8Lc2fJkAMsP']], 'katyuha', '3Fdo0fNzj2QnPU1SgsNHcV']
+        ].map(([title, artists, cover, track_id]) => ({ title, artists: artists.map(([name, id]) => [name, 'https://open.spotify.com/artist/' + id]), cover: '/assets/covers/' + cover + '.webp', track_id }));
+        const spotifyProfile = 'https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva';
+        const spotifyGlyph = '<svg width="120" height="120" viewBox="0 0 24 24" fill="#3f3f46" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.308c-.216.354-.675.467-1.03.25-2.868-1.753-6.478-2.15-10.732-1.176-.404.093-.81-.157-.903-.562-.093-.404.157-.81.562-.903 4.654-1.066 8.653-.615 11.85 1.338.356.216.468.675.253 1.03zm1.463-3.26c-.272.44-.847.58-1.287.31-3.28-2.015-8.28-2.6-12.16-1.42-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 4.417-1.34 9.93-.678 13.682 1.624.44.272.58.847.31 1.287zm.126-3.41c-3.933-2.336-10.433-2.55-14.214-1.402-.603.183-1.242-.163-1.425-.766-.183-.603.163-1.242.766-1.425 4.34-1.318 11.516-1.064 16.035 1.62.543.322.72.1.398 1.572-.322.544-1.023.72-1.56.398z"/></svg>';
+        let spotifyNow = null, favoriteAt = 0;
+        // one player for both views: what is on right now, or one of the favorites
+        function musicShow(favorites) {
+            const de = currentLang === 'de', now = favorites ? null : spotifyNow, out = document.getElementById('term-out');
+            const song = now
+                ? { title: now.song, artists: now.artist.split(/;\s*/).map(n => [n, 'https://open.spotify.com/search/' + encodeURIComponent(n)]), cover: now.album_art_url, track_id: now.track_id }
+                : favoriteSongs[favoriteAt];
+            const add = (parent, tag, className, text) => {
+                const el = parent.appendChild(document.createElement(tag));
+                el.className = className;
+                if (text) el.textContent = text;
+                return el;
+            };
+            const away = (el, url) => { el.href = url; el.target = '_blank'; el.rel = 'noopener'; };
+            cancelAnimationFrame(termFrame);
+            out.replaceChildren();
+            // title, artists and progress or picker on the left, the cover on the right where the logo sits
+            const player = add(out, 'div', 'flex-1 h-full min-w-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 md:gap-12 py-3 md:py-0 md:pl-7');
+            player.style.fontFamily = "'Lato', sans-serif";
+            const box = add(player, 'div', 'md:order-2 w-36 h-36 md:w-64 md:h-64 shrink-0 rounded-3xl overflow-hidden flex items-center justify-center shadow-xl shadow-black/40');
+            const home = add(player, 'div', 'w-full md:w-auto md:flex-1 min-w-0 flex flex-col items-center text-center');
+            home.dataset.music = now ? 'now' : 'favorites';
+            if (song.cover) {
+                home.classList.add('music-colour');
+                document.querySelectorAll('#term-glow img').forEach(img => { img.src = song.cover; });
+                const img = add(box, 'img', 'w-full h-full object-cover');
+                img.src = song.cover;
+                img.alt = 'Album cover';
+            } else box.innerHTML = spotifyGlyph;
+            add(home, 'div', 'max-w-full truncate text-xl md:text-3xl font-bold text-white', song.title);
+            const artists = add(home, 'div', 'max-w-full flex flex-wrap justify-center items-center gap-x-2.5 mt-1.5 text-base text-zinc-200');
+            song.artists.forEach(([name, url], i) => {
+                if (i) add(artists, 'span', 'w-1 h-1 rounded-full bg-white/40');
+                away(add(artists, 'a', 'hover:text-white hover:underline underline-offset-4', name), url);
+            });
+            if (now) {
+                const track = add(home, 'div', 'w-full max-w-[26rem] h-3 flex items-center mt-4 md:mt-6');
+                add(track, 'div', 'h-1 basis-0 min-w-0 rounded-l-full bg-white').id = 'spotify-bar';
+                add(track, 'div', 'w-3 h-3 -mx-0.5 shrink-0 rounded-full bg-white');
+                add(track, 'div', 'h-1 basis-0 min-w-0 rounded-r-full bg-white/20').id = 'spotify-rest';
+                const times = add(home, 'div', 'w-full max-w-[26rem] flex justify-between mt-1.5 text-xs text-white/60 tabular-nums');
+                add(times, 'span', '').id = 'spotify-from';
+                add(times, 'span', '').id = 'spotify-to';
+                spotifyTick();
+            } else {
+                // small covers to pick a favorite
+                const picker = add(home, 'div', 'flex flex-wrap justify-center gap-1.5 md:gap-3 mt-4 md:mt-5');
+                favoriteSongs.forEach((other, i) => {
+                    const pick = add(picker, 'button', 'w-9 h-9 md:w-11 md:h-11 rounded-lg overflow-hidden transition-opacity ' + (i === favoriteAt ? 'ring-2 ring-white' : 'opacity-50 hover:opacity-100'));
+                    pick.type = 'button';
+                    pick.setAttribute('aria-label', other.title);
+                    add(pick, 'img', 'w-full h-full object-cover').src = other.cover;
+                    pick.addEventListener('click', () => { favoriteAt = i; musicShow(true); });
+                });
+            }
+            const row = add(home, 'div', 'flex flex-wrap justify-center gap-x-5 mt-4 text-sm');
+            const word = 'text-white/70 hover:text-white transition-colors';
+            if (spotifyNow) {
+                const swap = add(row, 'button', word, '[ ' + (now ? (de ? 'favoriten' : 'favorites') : (de ? 'l\u00e4uft gerade' : 'now playing')) + ' ]');
+                swap.type = 'button';
+                swap.addEventListener('click', () => termRun(now ? 'favorites' : 'music'));
+            }
+            if (song.track_id) {
+                const label = open => '[ ' + (open ? (de ? 'schlie\u00dfen' : 'close preview') : (de ? 'reinh\u00f6ren' : 'play preview')) + ' ]';
+                const play = add(row, 'button', word, label(false));
+                play.type = 'button';
+                let frame = null;
+                play.addEventListener('click', () => {
+                    if (frame) { frame.remove(); frame = null; }   // removing the player also stops it
+                    else {
+                        frame = add(home, 'iframe', 'w-full max-w-[26rem] shrink-0 mt-3 rounded-xl');
+                        frame.height = 80;
+                        frame.title = 'Spotify preview';
+                        frame.allow = 'autoplay; encrypted-media';
+                        frame.src = 'https://open.spotify.com/embed/track/' + encodeURIComponent(song.track_id) + '?theme=0';
+                    }
+                    play.textContent = label(!!frame);
+                });
+            }
+            away(add(row, 'a', word, '[ ' + (de ? 'mein Spotify' : 'my Spotify') + ' ]'), spotifyProfile);
+        }
+        function spotifyTick() {
+            const times = spotifyNow && spotifyNow.timestamps, bar = document.getElementById('spotify-bar');
+            if (!times || !bar) return;
+            const length = times.end - times.start, at = Math.min(length, Math.max(0, Date.now() - times.start));
+            const clock = ms => Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+            document.getElementById('spotify-from').textContent = clock(at);
+            document.getElementById('spotify-to').textContent = clock(length);
+            bar.style.flexGrow = at / length;
+            document.getElementById('spotify-rest').style.flexGrow = 1 - at / length;
+        }
+        (function glide() { spotifyTick(); requestAnimationFrame(glide); })();
 
         function initLanyardWebSocket() {
             let heartbeatInterval = null;
@@ -955,35 +1288,22 @@
             const t = translations[currentLang];
             
             document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('done-title').innerText = t.doneTitle;
+            document.getElementById('done-btn').innerText = t.doneBtn;
             document.getElementById('profile-location').innerText = t.profileLocation;
             document.getElementById('profile-role').innerText = t.profileRole;
             document.getElementById('profile-bio').innerText = t.profileBio;
             
-            document.getElementById('socials-heading').innerText = t.socialsHeading;
-            document.getElementById('socials-subheading').innerText = t.socialsSubheading;
-            document.getElementById('socials-more').innerText = t.socialsMore;
 
             document.getElementById('stack-heading').innerText = t.stackHeading;
             document.getElementById('stack-subheading').innerText = t.stackSubheading;
 
-            document.getElementById('setup-heading').innerText = t.setupHeading;
-            document.getElementById('setup-subheading').innerText = t.setupSubheading;
 
             document.getElementById('gallery-heading').innerText = t.galleryHeading;
-            document.getElementById('gallery-subheading').innerText = t.gallerySubheading;
-            document.getElementById('gallery-hint').innerText = t.galleryHint;
 
-            const unloadedDesc = document.getElementById('gallery-unloaded-desc');
-            if (unloadedDesc) unloadedDesc.innerText = t.galleryUnloaded;
             
-            const loadBtnText = document.getElementById('gallery-load-btn-text');
-            if (loadBtnText) loadBtnText.innerText = t.galleryLoadBtn;
 
-            const loadMoreText = document.getElementById('gallery-load-more-text');
-            if (loadMoreText) loadMoreText.innerText = t.galleryLoadMore;
 
-            const unloadBtnText = document.getElementById('gallery-unload-btn-text');
-            if (unloadBtnText) unloadBtnText.innerText = t.galleryUnloadBtn;
 
             document.getElementById('lang-indicator').innerHTML = `<img src="${t.flag}" alt="${t.alt}" class="w-7 h-auto rounded-md shadow-md object-cover opacity-80 hover:opacity-100 transition-opacity duration-200">`;
             
@@ -992,8 +1312,7 @@
             document.getElementById('cookie-accept').innerText = t.cookieAccept;
 
             renderTechStack();
-            renderSetup();
-            if (isGalleryLoaded) renderGallery();
+            renderGallery();
             if (latestLanyardData) {
                 updateLanyardUI(latestLanyardData);
             } else {
@@ -1043,10 +1362,10 @@
         };
 
         render();
-        fetchWeather();
         initLanyardWebSocket();
         setInterval(updateLiveClock, 1000);
-        setInterval(fetchWeather, 300000);
     </script>
+    <script src="/assets/garden.js"></script>
+    <script src="/assets/edelweiss.js"></script>
 </body>
 </html>
