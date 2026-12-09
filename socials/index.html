@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Same file in der46er/website and der46er/txao (socials/index.html): change both together -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Socials | Nick</title>
 <meta name="description" content="Where to find Nick (der_46er): TikTok, YouTube, Twitch, Discord and everything else.">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/png" href="https://thataustrianone.eu/assets/favicon.png">
 <style>
-@font-face { font-family: 'Syncopate'; src: url('/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-BlackItalic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: swap; }
-@font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Syncopate'; src: url('https://thataustrianone.eu/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('https://thataustrianone.eu/assets/fonts/Lato-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('https://thataustrianone.eu/assets/fonts/Lato-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('https://thataustrianone.eu/assets/fonts/Lato-BlackItalic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('https://thataustrianone.eu/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Lato', system-ui, sans-serif; background: #0b0d11; color: #fff; min-height: 100dvh; overflow-x: hidden; -webkit-user-select: none; user-select: none; }
 a { color: inherit; text-decoration: none; }
@@ -85,17 +86,17 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
 
     <div id="tiktok">
         <a href="https://www.tiktok.com/@der_46er" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/pfps/main-pfp-03102026.webp" alt="">
+            <img src="https://thataustrianone.eu/assets/pfps/main-pfp-03102026.webp" alt="">
             <span><strong>@der_46er</strong><small>TikTok, main account</small></span>
         </a>
         <a href="https://www.tiktok.com/@not_der46er" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/pfps/second-pfp-03102026.webp" alt="">
+            <img src="https://thataustrianone.eu/assets/pfps/second-pfp-03102026.webp" alt="">
             <span><strong>@not_der46er</strong><small>TikTok, second account</small></span>
         </a>
     </div>
 
     <a id="now" href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" rel="noopener noreferrer">
-        <span class="vinyl"><img id="cover" src="/assets/covers/sweet-dreams.webp" alt=""></span>
+        <span class="vinyl"><img id="cover" src="https://thataustrianone.eu/assets/covers/sweet-dreams.webp" alt=""></span>
         <span><b id="song">I Wish You Sweet Dreams</b><small id="artist">One of my favorites, DVRST</small></span>
     </a>
 
@@ -103,7 +104,7 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
 
     <footer>
         <a id="done" class="display" href="/"><span>Done here?</span><span>Back to home</span></a>
-        <a id="legal" href="/legal/socials/">© <span id="year">2026</span> — @der_46er</a>
+        <a id="legal" href="https://thataustrianone.eu/legal/socials/">© <span id="year">2026</span> — @der_46er</a>
     </footer>
 </div>
 </main>
@@ -135,14 +136,14 @@ const links = [
 let playing = null;
 
 function showSong() {
-    document.getElementById('cover').src = playing ? playing.album_art_url : '/assets/covers/sweet-dreams.webp';
+    document.getElementById('cover').src = playing ? playing.album_art_url : 'https://thataustrianone.eu/assets/covers/sweet-dreams.webp';
     document.getElementById('song').textContent = playing ? playing.song : 'I Wish You Sweet Dreams';
     document.getElementById('artist').textContent = playing ? 'Listening now, ' + playing.artist : 'One of my favorites, DVRST';
 }
 // all values above are our own constants, nothing from outside goes into this markup
 const notes = { invite: 'server invite', support: 'support me' };
 document.getElementById('links').innerHTML = links.map(([name, slug, colour, handle, url]) => {
-    const icon = slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(/assets/favicon.png)';
+    const icon = slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(https://thataustrianone.eu/assets/favicon.png)';
     return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" style="--c:${colour}"><span class="i" style="--i:${icon}" aria-hidden="true"></span><b>${name}</b><small>${notes[handle] || handle}</small></a></li>`;
 }).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -177,6 +178,6 @@ banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () =>
     if (b.dataset.consent === 'granted') analytics();
 }));
 </script>
-<script src="/assets/garden.js?v=3"></script>
+<script src="https://thataustrianone.eu/assets/garden.js?v=3"></script>
 </body>
 </html>
