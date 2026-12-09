@@ -121,7 +121,7 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
 // [name, simpleicons slug, hover colour, handle, url]
 const links = [
     ['thataustrianone.eu', '', '#f87171', '', 'https://thataustrianone.eu/'],
-    ['PRØJECTZ3RO', '', '#ffffff', '', 'https://pr0jectz3ro.eu'],
+    ['PRØJECTZ3RO', 'z3ro', '#ffffff', '', 'https://pr0jectz3ro.eu'],
     ['Ko-fi', 'kofi', '#ff7a45', 'support', 'https://ko-fi.com/thataustrianone'],
     ['Discord', 'discord', '#7983f5', 'invite', 'https://discord.gg/tKrjq8rdGv'],
     ['YouTube', 'youtube', '#ff4444', '@der_46er', 'https://youtube.com/@der_46er'],
@@ -138,7 +138,7 @@ const links = [
 // all values above are our own constants, nothing from outside goes into this markup
 const notes = { invite: 'server invite', support: 'support me' };
 document.getElementById('links').innerHTML = links.map(([name, slug, colour, handle, url]) => {
-    const icon = slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(https://thataustrianone.eu/assets/favicon.png)';
+    const icon = slug === 'z3ro' ? 'url(https://thataustrianone.eu/assets/pr0jectz3ro-mark.png)' : slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(https://thataustrianone.eu/assets/favicon.png)';
     return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" style="--c:${colour}"><span class="i" style="--i:${icon}" aria-hidden="true"></span><b>${name}</b><small>${notes[handle] || handle}</small></a></li>`;
 }).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
