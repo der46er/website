@@ -139,6 +139,15 @@
     }
   };
 
+  // pages with <body data-garden="red"> grow every kind of flower, all in shades of red
+  const RED = document.body.dataset.garden === 'red';
+  const REDS = [
+    [[120, 6, 24], [232, 22, 48], [255, 95, 100], [255, 190, 90]],     // scarlet
+    [[75, 0, 20], [180, 8, 45], [230, 60, 90], [250, 175, 70]],        // crimson
+    [[160, 30, 15], [255, 62, 40], [255, 145, 110], [255, 215, 110]],  // vermilion
+    [[130, 8, 55], [235, 35, 95], [255, 135, 165], [255, 210, 90]]     // rose red
+  ];
+
   function colourOf([base, tip, rim, heart], tone) {
     if (tone === RIM) return rim;
     if (tone === HEART) return heart;
@@ -205,7 +214,7 @@
       return Object.assign(bloom(shape, palette), { reach });
     })();
   }
-  const paint = f => f.sprite = sprite(f.kind, f.starter ? FLAG[f.flag] : f.palette, f.size);
+  const paint = f => f.sprite = sprite(f.kind, f.starter && !RED ? FLAG[f.flag] : f.palette, f.size);
 
   // random places that barely touch: big circles first, smaller ones fill every gap that is left
   function layout() {
@@ -213,7 +222,7 @@
     for (const size of [1, .76, .58, .45, .36].map(k => Math.round(big * k)))
       for (let i = 0; i < 5000; i++) {
         const x = rand(0, W), y = rand(0, H);
-        if (found.every(o => Math.hypot(o.x - x, o.y - y) >= (o.size + size) * .86)) found.push({ x, y, size });
+        if (found.every(o => Math.hypot(o.x - x, o.y - y) >= (o.size + size) * (RED ? .64 : .86))) found.push({ x, y, size });
       }
     return found.sort(() => Math.random() - .5);
   }
@@ -242,7 +251,7 @@
 
   function add(x, y, size, starter = false) {
     const kinds = Object.keys(SHAPES), kind = kinds[order++ % kinds.length];
-    const f = { x, y, size, kind, starter, palette: SHAPES[kind].colors[(Math.random() * SHAPES[kind].colors.length) | 0],
+    const f = { x, y, size, kind, starter, palette: RED ? REDS[(Math.random() * REDS.length) | 0] : SHAPES[kind].colors[(Math.random() * SHAPES[kind].colors.length) | 0],
                 flag: stripe++ % FLAG.length, born: performance.now(), phase: rand(0, 6.3), lean: rand(-.25, .25) };
     busyUntil = Math.max(busyUntil, f.born + 1000);
     paint(f);

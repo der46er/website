@@ -1,498 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Socials | Nick</title>
-    <link rel="icon" type="image/png" href="/assets/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        @font-face { font-family: 'Syncopate'; src: url('/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-        .font-display { font-family: 'Syncopate', 'Lato', system-ui, sans-serif; font-weight: 700; font-style: normal; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Socials | Nick</title>
+<meta name="description" content="Where to find Nick (der_46er): TikTok, YouTube, Twitch, Discord and everything else.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+@font-face { font-family: 'Syncopate'; src: url('/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('/assets/fonts/Lato-BlackItalic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Lato', system-ui, sans-serif; background: #0b0d11; color: #fff; min-height: 100dvh; overflow-x: hidden; -webkit-user-select: none; user-select: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #f87171; outline-offset: 2px; border-radius: 6px; }
+h1, .display { font-family: 'Syncopate', 'Lato', sans-serif; font-weight: 700; text-transform: uppercase; }
 
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Thin.woff2') format('woff2');
-            font-weight: 100;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-ThinItalic.woff2') format('woff2');
-            font-weight: 100;
-            font-style: italic;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Light.woff2') format('woff2');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-LightItalic.woff2') format('woff2');
-            font-weight: 300;
-            font-style: italic;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Regular.woff2') format('woff2'),
-                 url('/assets/fonts/Lato-Regular.woff2') format('woff2');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Italic.woff2') format('woff2');
-            font-weight: 400;
-            font-style: italic;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Bold.woff2') format('woff2');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-BoldItalic.woff2') format('woff2');
-            font-weight: 700;
-            font-style: italic;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-Black.woff2') format('woff2');
-            font-weight: 900;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Lato';
-            src: url('/assets/fonts/Lato-BlackItalic.woff2') format('woff2');
-            font-weight: 900;
-            font-style: italic;
-            font-display: swap;
-        }
+/* same frosted box as the About page */
+main { max-width: 30rem; margin: 0 auto; padding: .5rem; }
+#box { background: rgba(22,24,30,.5); -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 32px rgba(0,0,0,.35);
+    border-radius: 1.5rem; padding: 1.25rem; animation: pageIn .5s ease-out both; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { #box { background: rgba(14,15,18,.92); } }
+@keyframes pageIn { from { opacity: 0; } }
 
-        @font-face {
-            font-family: 'Science Gothic';
-            src: url('https://raw.githubusercontent.com/der46er/pr0jectz3ro/main/assets/fonts/ScienceGothic-variable.woff2') format('woff2');
-            font-weight: 100 900;
-            font-style: normal;
-            font-display: swap;
-        }
-        
-        :root { 
-            --theme-color: #dc2626; 
-            --theme-rgb: 220, 38, 38; 
-        }
-        .logo-red-mask {
-            background-color: #dc2626;
-            mask: url('/assets/favicon.png') center/contain no-repeat;
-           -webkit-mask: url('/assets/favicon.png') center/contain no-repeat;
-        }
-        .logo-green-mask {
-            background-color: #38A838;
-            mask: url('/assets/favicon.png') center/contain no-repeat;
-           -webkit-mask: url('/assets/favicon.png') center/contain no-repeat;
-        }
-        
-        body { 
-            font-family: 'Lato', system-ui, sans-serif; 
-            background-color: #0b0d11; 
-            color: #f0f0f0; 
-            margin: 0; 
-            padding: 0; 
-            position: relative; 
-            overflow-x: hidden;
-        }
+h1 { font-size: clamp(1.9rem, 9vw, 2.5rem); text-align: center; line-height: 1.1; }
 
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100lvh;
-            background-image: url("/assets/backgrounds/waves-red-black.small.webp");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            filter: blur(8px);
-            transform: scale(1.05);
-            opacity: 1;
-            z-index: -2;
-        }
+/* the two TikTok accounts lead: that is where the content is */
+#tiktok { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1.5rem 0; }
+#tiktok a { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .75rem; padding: .5rem; border-radius: 1rem; transition: background-color .15s; }
+#tiktok a:hover { background: rgba(255,255,255,.07); }
+#tiktok img { width: 6.5rem; height: 6.5rem; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,.1); }
+#tiktok strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
+#tiktok small { display: block; color: #c4c4cc; font-size: .8125rem; margin-top: .25rem; }
 
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100lvh;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: -1;
-        }
+#now { display: flex; align-items: center; gap: 1rem; padding: .75rem; border-radius: 1rem; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.1); transition: background-color .15s; }
+#now:hover { background: rgba(0,0,0,.65); }
+/* the record: round cover with a spindle hole */
+.vinyl { position: relative; width: 3.5rem; height: 3.5rem; flex: none; }
+.vinyl img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.08); animation: spin 8s linear infinite; }
+.vinyl::after { content: ""; position: absolute; inset: 0; margin: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #0b0d11; border: 1px solid rgba(255,255,255,.2); }
+@keyframes spin { to { transform: rotate(360deg); } }
+#now span:last-child { min-width: 0; }
+#now b, #now small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#now small { color: #c4c4cc; font-size: .8125rem; margin-top: .15rem; }
 
-        .animate-in { 
-            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-        }
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(20px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-        @keyframes rotate { 
-            from { transform: rotate(0deg); } 
-            to { transform: rotate(360deg); } 
-        }
-        .group:hover .animate-rotate-slow { 
-            animation: rotate 3s linear infinite; 
-        }
-        @keyframes vinyl-spin { 
-            from { transform: rotate(0deg); } 
-            to { transform: rotate(360deg); } 
-        }
-        .animate-vinyl { 
-            animation: vinyl-spin 8s linear infinite; 
-        }
+ul { list-style: none; margin-top: .75rem; }
+li + li { border-top: 1px solid rgba(255,255,255,.08); }
+li a { display: flex; align-items: center; gap: .875rem; min-height: 3.5rem; padding: 0 .5rem; border-radius: .5rem; transition: background-color .15s; }
+li a:hover { background: rgba(255,255,255,.07); }
+li a:active, #tiktok a:active, #now:active { background: rgba(255,255,255,.12); }
+.i { width: 1.125rem; height: 1.125rem; flex: none; background: #a1a1aa; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; transition: background-color .15s; }
+li a:hover .i, li a:focus-visible .i { background: var(--c, #fff); }
+li b { font-weight: 700; }
+li small { margin-left: auto; color: #a1a1aa; font-size: .8125rem; text-align: right; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
 
-        .glass-box {
-            background: rgba(18, 18, 18, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-        }
+footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
+#done { display: grid; justify-items: center; font-size: 1rem; padding: .75rem 0; }
+#done span { grid-area: 1/1; transition: opacity .15s; }
+#done span + span, #done:hover span, #done:focus-visible span { opacity: 0; }
+#done:hover span + span, #done:focus-visible span + span { opacity: 1; }
+#legal { justify-self: center; color: #a1a1aa; font-size: .75rem; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .1em; padding: .75rem 0; }
+#legal:hover { color: #fff; }
 
-        .theme-text { color: var(--theme-color); }
-        .theme-drop-shadow { filter: drop-shadow(0 0 8px var(--theme-color)); }
+#consent { position: fixed; left: 0; bottom: 0; width: 100%; z-index: 10; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; padding: 1rem; background: #0b0d11; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #d4d4d8; }
+#consent[hidden] { display: none; }
+#consent p { max-width: 46rem; }
+#consent button { min-height: 44px; padding: 0 1.5rem; border: 1px solid rgba(255,255,255,.35); border-radius: .75rem; font-weight: 700; }
+#consent button:hover { background: rgba(255,255,255,.1); }
 
-        .logo-red-mask {
-            background-color: var(--theme-color);
-            mask: url('/assets/favicon.png') center/contain no-repeat;
-            -webkit-mask: url('/assets/favicon.png') center/contain no-repeat;
-        }
-
-        .logo-white-mask {
-            background-color: #ffffff;
-            mask: url('/assets/favicon.png') center/contain no-repeat;
-            -webkit-mask: url('/assets/favicon.png') center/contain no-repeat;
-        }
-
-        .font-science-gothic {
-            font-family: 'Science Gothic', sans-serif;
-        }
-    </style>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0WHX0WMFTC"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0WHX0WMFTC');
-    </script>
+@media (min-width: 640px) { main { padding: 1.5rem; } #box { padding: 1.75rem; } }
+/* no hover on touch screens, so say where the footer link goes */
+@media (hover: none) { #done span { grid-area: auto; } #done span + span { opacity: 1; margin-top: .5rem; font-size: .6875rem; color: #a1a1aa; } }
+@media (prefers-reduced-motion: reduce) { #box, .vinyl img { animation: none; } * { transition: none !important; } }
+</style>
 </head>
-<body class="flex flex-col min-h-[100dvh] w-full selection:bg-white/10 relative">
+<body data-garden="red">
+<main>
+<div id="box" class="glass-box">
+    <h1>Socials</h1>
 
-    <!-- Glass Box Back Button (Absolute on mobile/tablet, Fixed on desktop) -->
-    <a href="https://thataustrianone.eu/" aria-label="Back to home" class="absolute lg:fixed top-4 left-4 sm:top-6 sm:left-6 z-[100] w-10 h-10 rounded-xl glass-box hover:border-zinc-300/80 hover:shadow-[0_0_25px_rgba(212,212,216,0.3)] text-zinc-400 hover:text-[#f0f0f0] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-x-0.5 transition-transform duration-200">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-    </a>
-
-    <div class="flex-grow flex flex-col relative z-10 max-w-xl mx-auto px-4 pt-16 sm:pt-24 md:pt-28 lg:pb-16 animate-in gap-3.5 w-full pb-10">
-        
-        <!-- Profile Header -->
-        <header class="flex w-full gap-4" style="margin-bottom: 35px;">
-            <a href="https://www.tiktok.com/@der_46er" target="_blank" rel="noopener noreferrer" class="flex-1 group transition-transform active:scale-[0.98] flex flex-col items-center gap-3" style="--dynamic-color: #286CE0;">
-                <div class="w-[clamp(100px,36vw,170px)] h-[clamp(100px,36vw,170px)] relative shrink-0">
-                    <div class="absolute -inset-2 opacity-20 blur-xl group-hover:opacity-60 transition duration-1000 rounded-full" style="background: var(--dynamic-color, #286CE0);"></div>
-                    <div class="absolute inset-0 animate-rotate-slow rounded-full opacity-40 group-hover:opacity-80 transition duration-500" style="background: conic-gradient(transparent, transparent, transparent, var(--dynamic-color, #286CE0));"></div>
-                    <div class="relative w-full h-full rounded-full border-4 border-white/10 shadow-2xl overflow-hidden bg-[#161920] z-10">
-                        <img src="/assets/pfps/main-pfp-03102026.webp" alt="Nick" class="w-full h-full object-cover object-center">
-                    </div>
-                </div>
-                <h1 class="font-display uppercase text-[#f0f0f0] text-[clamp(0.85rem,4vw,1.25rem)] w-full flex items-center justify-center gap-2 truncate tracking-normal">
-                    <img src="https://cdn.simpleicons.org/tiktok/f0f0f0" alt="TikTok" class="w-[1.0em] h-[1.0em] shrink-0 object-contain block">
-                    <span class="truncate leading-none">@der_46er</span>
-                </h1>
-            </a>
-            
-            <a href="https://www.tiktok.com/@not_der46er" target="_blank" rel="noopener noreferrer" class="flex-1 group transition-transform active:scale-[0.98] flex flex-col items-center gap-3" style="--dynamic-color: #F09040;">
-                <div class="w-[clamp(100px,36vw,170px)] h-[clamp(100px,36vw,170px)] relative shrink-0">
-                    <div class="absolute -inset-2 opacity-20 blur-xl group-hover:opacity-60 transition duration-1000 rounded-full" style="background: var(--dynamic-color, #F09040);"></div>
-                    <div class="absolute inset-0 animate-rotate-slow rounded-full opacity-40 group-hover:opacity-80 transition duration-500" style="background: conic-gradient(transparent, transparent, transparent, var(--dynamic-color, #F09040));"></div>
-                    <div class="relative w-full h-full rounded-full border-4 border-white/10 shadow-2xl overflow-hidden bg-[#161920] z-10">
-                        <img src="/assets/pfps/second-pfp-03102026.webp" alt="Nick's alter ego" class="w-full h-full object-cover object-center">
-                    </div>
-                </div>
-                <h1 class="font-display uppercase text-[#f0f0f0] text-[clamp(0.85rem,4vw,1.25rem)] w-full flex items-center justify-center gap-2 truncate tracking-normal">
-                    <img src="https://cdn.simpleicons.org/tiktok/f0f0f0" alt="TikTok" class="w-[1.0em] h-[1.0em] shrink-0 object-contain block">
-                    <span class="truncate leading-none">@not_der46er</span>
-                </h1>
-            </a>
-        </header>
-
-        <!-- Social List -->
-        <main class="flex flex-col gap-3">
-
-            <!-- thataustrianone Main Page Box -->
-            <a href="https://thataustrianone.eu/" target="_blank" rel="noopener noreferrer" class="group relative glass-box rounded-[1.2rem] transition-all duration-300 hover:border-[#DC2626]/80 hover:shadow-[0_0_50px_-5px_rgba(220,38,38,0.4)] active:scale-[0.99] p-4 flex items-center justify-between overflow-hidden">
-                <div class="flex items-center gap-4 min-w-0">
-                    <div class="shrink-0 w-12 h-12 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
-                        <div class="w-7 h-7 logo-red-mask group-hover:scale-110 transition-transform"></div>
-                    </div>
-                    <div class="text-left flex-grow min-w-0 pr-2">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-base sm:text-lg font-black lowercase tracking-tighter text-[#DC2626] leading-none">thataustrianone.eu</span>
-                        </div>
-                        <p class="text-[#f0f0f0]/60 text-[10px] sm:text-xs font-medium truncate leading-tight">Official Website</p>
-                    </div>
-                </div>
-                <div class="text-zinc-500 group-hover:text-[#f0f0f0] transition-all transform group-hover:translate-x-1 shrink-0 mr-1">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-            </a>
-
-            <!-- pr0jectz3ro Main Page Box -->
-            <a href="https://pr0jectz3ro.eu" target="_blank" rel="noopener noreferrer" class="group relative glass-box rounded-[1.2rem] transition-all duration-300 hover:border-white/80 hover:shadow-[0_0_50px_-5px_rgba(255,255,255,0.4)] active:scale-[0.99] p-4 flex items-center justify-between overflow-hidden">
-                <div class="flex items-center gap-4 min-w-0">
-                    <div class="shrink-0 w-12 h-12 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
-                        <div class="w-7 h-7 logo-white-mask group-hover:scale-110 transition-transform"></div>
-                    </div>
-                    <div class="text-left flex-grow min-w-0 pr-2">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="font-science-gothic font-[400] uppercase tracking-wider text-[#f0f0f0] text-base sm:text-lg leading-none">PRØJECTZ3RO</span>
-                        </div>
-                        <p class="text-[#f0f0f0]/60 text-[10px] sm:text-xs font-medium truncate leading-tight">Community Project</p>
-                    </div>
-                </div>
-                <div class="text-zinc-500 group-hover:text-[#f0f0f0] transition-all transform group-hover:translate-x-1 shrink-0 mr-1">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-            </a>
-
-            <!-- Spotify Widget -->
-            <a href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" rel="noopener noreferrer" class="group relative glass-box rounded-[1.2rem] transition-all duration-300 hover:border-[#38A838] hover:shadow-[0_0_50px_-5px_rgba(16,185,129,0.4)] active:scale-[0.99] p-3 flex items-center overflow-hidden">
-                <div class="flex items-center gap-4 w-full text-left relative z-10">
-                    <div id="sp-cont" class="w-14 h-14 rounded-full bg-[#161920] flex items-center justify-center border-2 border-white/5 relative overflow-hidden shrink-0 shadow-xl group-hover:scale-105 transition-transform duration-200">
-                        <img id="sp-cover" src="" class="hidden w-full h-full object-cover rounded-full" alt="Cover">
-                        <div id="sp-dot" class="hidden absolute w-2 h-2 bg-[#0b0d11] rounded-full border border-white/20 z-10"></div>
-                        <div id="sp-icon" class="w-8 h-8 opacity-20 theme-drop-shadow logo-green-mask"></div>
-                    </div>
-                    <div class="text-left overflow-hidden flex-grow min-w-0 pr-2">
-                        <p id="sp-title" class="text-[8px] font-black uppercase tracking-[0.2em] mb-0.5 text-[#38A838]">Spotify</p>
-                        <p id="sp-song" class="text-sm sm:text-base font-black italic uppercase text-[#f0f0f0] truncate leading-tight">Silence</p>
-                        <p id="sp-artist" class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mt-0.5 truncate leading-none">(Not listening to music at the moment)</p>
-                    </div>
-                    <div class="text-zinc-700 group-hover:text-[#f0f0f0] transition-all transform group-hover:translate-x-1 shrink-0 mr-1">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Social Links Container -->
-            <div id="socials-list" class="flex flex-col gap-3"></div>
-        </main>
+    <div id="tiktok">
+        <a href="https://www.tiktok.com/@der_46er" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/pfps/main-pfp-03102026.webp" alt="">
+            <span><strong>@der_46er</strong><small>TikTok, main account</small></span>
+        </a>
+        <a href="https://www.tiktok.com/@not_der46er" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/pfps/second-pfp-03102026.webp" alt="">
+            <span><strong>@not_der46er</strong><small>TikTok, second account</small></span>
+        </a>
     </div>
 
-    <!-- Footer (Relative/in-flow on mobile & tablet, Fixed at bottom on desktop) -->
-    <footer class="w-full relative lg:fixed lg:bottom-0 lg:left-0 flex justify-between items-center px-6 lg:px-10 py-4 shrink-0 z-20 select-none pointer-events-auto">
-        <p onclick="window.location.href='https://thataustrianone.eu/'" class="cursor-pointer text-zinc-600 text-[10px] sm:text-xs font-black italic tracking-widest uppercase opacity-70 hover:opacity-100 hover:text-[#f0f0f0] transition-all duration-300">
-            powered by thataustrianone.eu
-        </p>
-        <p onclick="window.location.href='https://thataustrianone.eu/legal/'" class="cursor-pointer text-zinc-600 text-[10px] sm:text-xs font-black italic tracking-widest uppercase opacity-70 hover:opacity-100 hover:text-[#f0f0f0] transition-all duration-300">
-            © <span id="year">2026</span> — @der_46er
-        </p>
+    <a id="now" href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" rel="noopener noreferrer">
+        <span class="vinyl"><img id="cover" src="/assets/covers/sweet-dreams.webp" alt=""></span>
+        <span><b id="song">I Wish You Sweet Dreams</b><small id="artist">One of my favorites, DVRST</small></span>
+    </a>
+
+    <ul id="links"></ul>
+
+    <footer>
+        <a id="done" class="display" href="/"><span>Done here?</span><span>Back to home</span></a>
+        <a id="legal" href="/legal/socials/">© <span id="year">2026</span> — @der_46er</a>
     </footer>
+</div>
+</main>
 
-    <script>
-        document.getElementById('year').innerText = new Date().getFullYear();
+<div id="consent" hidden>
+    <p>We use cookies and Google Analytics to improve our website and analyze traffic. Do you accept the use of cookies?</p>
+    <button type="button" data-consent="denied">Decline</button>
+    <button type="button" data-consent="granted">Accept</button>
+</div>
 
-        const arrowUpRight = '<line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline>';
+<script>
+// [name, simpleicons slug, hover colour, handle, url]
+const links = [
+    ['thataustrianone.eu', '', '#f87171', '', 'https://thataustrianone.eu/'],
+    ['PRØJECTZ3RO', '', '#ffffff', '', 'https://pr0jectz3ro.eu'],
+    ['Ko-fi', 'kofi', '#ff7a45', 'support', 'https://ko-fi.com/thataustrianone'],
+    ['Discord', 'discord', '#7983f5', 'invite', 'https://discord.gg/tKrjq8rdGv'],
+    ['YouTube', 'youtube', '#ff4444', '@der_46er', 'https://youtube.com/@der_46er'],
+    ['Instagram', 'instagram', '#ff5c8a', 'not_der46er', 'https://instagram.com/not_der46er'],
+    ['Twitch', 'twitch', '#a970ff', 'der_46er', 'https://twitch.tv/der_46er'],
+    ['Kick', 'kick', '#58fc1f', 'der-46er', 'https://kick.com/der-46er'],
+    ['X', 'x', '#ffffff', 'der_46er', 'https://twitter.com/der_46er'],
+    ['Bluesky', 'bluesky', '#3d9bff', 'thataustrianone.eu', 'https://bsky.app/profile/thataustrianone.eu'],
+    ['Telegram', 'telegram', '#2fb0ee', 'der_46er', 'https://t.me/der_46er'],
+    ['VK', 'vk', '#3d9bff', 'der_46er', 'https://vk.ru/der_46er'],
+    ['Steam', 'steam', '#66c0f4', 'thataustrianone', 'https://steamcommunity.com/id/thataustrianone'],
+    ['GitHub', 'github', '#ffffff', 'der46er', 'https://github.com/der46er']
+];
+let playing = null;
 
-        const socials = [
-            { 
-                t: 'Ko-fi', 
-                u: 'https://ko-fi.com/thataustrianone', 
-                c: 'bg-[#F0F0F0]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/kofi/FF5A16',
-                scale: 'w-[33px] h-[33px]',
-                hoverBorder: 'hover:border-[#FF5A16]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(255,90,22,0.4)]'
-            },
-            { 
-                t: 'Discord', 
-                u: 'https://discord.gg/tKrjq8rdGv', 
-                c: 'bg-[#5865F2]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/discord/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#5865F2]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(88,101,242,0.4)]'
-            },
-            { 
-                t: 'YouTube', 
-                u: 'https://youtube.com/@der_46er', 
-                c: 'bg-red-600',
-                s: '',
-                i: 'https://cdn.simpleicons.org/youtube/f0f0f0',
-                scale: 'w-[37px] h-[29px]',
-                hoverBorder: 'hover:border-red-500/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(239,68,68,0.4)]'
-            },
-            { 
-                t: 'Instagram', 
-                u: 'https://instagram.com/not_der46er', 
-                c: '',
-                s: 'background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                i: 'https://cdn.simpleicons.org/instagram/f0f0f0',
-                scale: 'w-[32px] h-[32px]',
-                hoverBorder: 'hover:border-pink-500/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(236,72,153,0.4)]'
-            },
-            { 
-                t: 'Twitch', 
-                u: 'https://twitch.tv/der_46er', 
-                c: 'bg-[#9146FF]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/twitch/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#9146FF]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(145,70,255,0.4)]'
-            },
-            { 
-                t: 'Kick', 
-                u: 'https://kick.com/der-46er', 
-                c: 'bg-black',
-                s: '',
-                i: 'https://cdn.simpleicons.org/kick/58FC1F',
-                svgColor: 'text-[#58FC1F]',
-                scale: 'w-[25px] h-[25px]',
-                hoverBorder: 'hover:border-[#58FC1F]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(88,252,31,0.4)]'
-            },
-            { 
-                t: 'X', 
-                u: 'https://twitter.com/der_46er', 
-                c: 'bg-black',
-                s: '',
-                i: 'https://cdn.simpleicons.org/x/f0f0f0',
-                scale: 'w-[25px] h-[25px]',
-                hoverBorder: 'hover:border-zinc-300/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(212,212,216,0.4)]'
-            },
-            { 
-                t: 'Bluesky', 
-                u: 'https://bsky.app/profile/thataustrianone.eu', 
-                c: 'bg-[#0085ff]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/bluesky/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#0085ff]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(0,133,255,0.4)]'
-            },
-            { 
-                t: 'Telegram', 
-                u: 'https://t.me/der_46er', 
-                c: 'bg-[#24A1DE]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/telegram/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#24A1DE]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(36,161,222,0.4)]'
-            },
-            { 
-                t: 'VK', 
-                u: 'https://vk.ru/der_46er', 
-                c: 'bg-[#0077FF]',
-                s: '',
-                i: 'https://cdn.simpleicons.org/vk/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#0077FF]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(0,119,255,0.4)]'
-            },
-            { 
-                t: 'Steam', 
-                u: 'https://steamcommunity.com/id/thataustrianone', 
-                c: '',
-                s: 'background: linear-gradient(135deg, #0b1a30 0%, #13466e 100%)',
-                i: 'https://cdn.simpleicons.org/steam/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-[#123E63]/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(6,182,212,0.4)]'
-            },
-            { 
-                t: 'GitHub', 
-                u: 'https://github.com/der46er', 
-                c: 'bg-zinc-800',
-                s: '',
-                i: 'https://cdn.simpleicons.org/github/f0f0f0',
-                scale: 'w-[30px] h-[30px]',
-                hoverBorder: 'hover:border-zinc-300/80',
-                hoverShadow: 'hover:shadow-[0_0_50px_-5px_rgba(212,212,216,0.4)]'
-            }
-        ];
+function showSong() {
+    document.getElementById('cover').src = playing ? playing.album_art_url : '/assets/covers/sweet-dreams.webp';
+    document.getElementById('song').textContent = playing ? playing.song : 'I Wish You Sweet Dreams';
+    document.getElementById('artist').textContent = playing ? 'Listening now, ' + playing.artist : 'One of my favorites, DVRST';
+}
+// all values above are our own constants, nothing from outside goes into this markup
+const notes = { invite: 'server invite', support: 'support me' };
+document.getElementById('links').innerHTML = links.map(([name, slug, colour, handle, url]) => {
+    const icon = slug ? `url(https://cdn.simpleicons.org/${slug})` : 'url(/assets/favicon.png)';
+    return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" style="--c:${colour}"><span class="i" style="--i:${icon}" aria-hidden="true"></span><b>${name}</b><small>${notes[handle] || handle}</small></a></li>`;
+}).join('');
+document.getElementById('year').textContent = new Date().getFullYear();
 
-        document.getElementById('socials-list').innerHTML = socials.map(s => {
-            return `
-                <a href="${s.u}" target="_blank" rel="noopener noreferrer" class="group relative glass-box rounded-[1.2rem] transition-all duration-300 ${s.hoverBorder} ${s.hoverShadow} active:scale-[0.99] p-3 flex items-center overflow-hidden">
-                    <div class="shrink-0 w-12 h-12 rounded-xl ${s.c} flex items-center justify-center shadow-lg transition-transform group-hover:scale-105" style="${s.s}">
-                        <img src="${s.i}" alt="${s.t}" class="${s.scale} object-contain">
-                    </div>
-                    <div class="ml-5 flex-grow text-left">
-                        <h3 class="text-base sm:text-lg font-black italic tracking-wide text-[#f0f0f0] leading-none">${s.t}</h3>
-                    </div>
-                    <div class="text-zinc-700 group-hover:text-[#f0f0f0] transition-all transform group-hover:translate-x-1 mr-2">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${arrowUpRight}</svg>
-                    </div>
-                </a>
-            `;
-        }).join('');
+async function spotify() {
+    try {
+        const data = await (await fetch('https://api.lanyard.rest/v1/users/964500222870945873')).json();
+        playing = data.success && data.data.spotify || null;
+        showSong();
+    } catch { /* offline or Lanyard down: the favorite stays */ }
+}
+spotify();
+setInterval(spotify, 15000);
 
-        // Spotify Lanyard Realtime Fetcher
-        async function fetchSpotify() {
-            try {
-                const res = await fetch('https://api.lanyard.rest/v1/users/964500222870945873');
-                const data = await res.json();
-                if (data.success && data.data.spotify) {
-                    const sp = data.data.spotify;
-                    document.getElementById('sp-song').innerText = sp.song;
-                    document.getElementById('sp-artist').innerText = sp.artist;
-                    document.getElementById('sp-cover').src = sp.album_art_url;
-                    document.getElementById('sp-cover').classList.remove('hidden');
-                    document.getElementById('sp-dot').classList.remove('hidden');
-                    document.getElementById('sp-icon').classList.add('hidden');
-                    document.getElementById('sp-cover').classList.add('animate-vinyl');
-                } else {
-                    document.getElementById('sp-song').innerText = 'Silence';
-                    document.getElementById('sp-artist').innerText = '(Not listening to music at the moment)';
-                    document.getElementById('sp-cover').classList.add('hidden');
-                    document.getElementById('sp-dot').classList.add('hidden');
-                    document.getElementById('sp-icon').classList.remove('hidden');
-                    document.getElementById('sp-cover').classList.remove('animate-vinyl');
-                }
-            } catch (e) {}
-        }
-        fetchSpotify();
-        setInterval(fetchSpotify, 15000);
-    </script>
+// analytics only after a yes, same stored choice as the About page
+function analytics() {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0WHX0WMFTC';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-0WHX0WMFTC');
+}
+const consent = localStorage.getItem('siteCookieConsent'), banner = document.getElementById('consent');
+if (consent === 'granted') analytics();
+else if (!consent) banner.hidden = false;
+banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    localStorage.setItem('siteCookieConsent', b.dataset.consent);
+    banner.hidden = true;
+    if (b.dataset.consent === 'granted') analytics();
+}));
+</script>
+<script src="/assets/garden.js?v=3"></script>
 </body>
 </html>
