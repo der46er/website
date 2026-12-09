@@ -291,6 +291,7 @@
 
   addEventListener('click', e => {
     // clicks on boxes, links, buttons and photos keep their own job
+    if ('stillGarden' in document.body.dataset) return;   // pages that only want the flowers as a background
     if (!spots || boom || e.target.closest('a, button, input, img, .glass-box, #hero-title, #gallery-grid, #lightbox-modal, #cookie-banner')) return;
     if (full()) calm ? defaults() : explode(e.clientX, e.clientY);
     else plant();

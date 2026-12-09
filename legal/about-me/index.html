@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me Legal | thataustrianone.eu</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face { font-family: 'Orbitron'; src: url('/assets/fonts/Orbitron-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'Syncopate'; src: url('/assets/fonts/Syncopate-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+        .font-display { font-family: 'Syncopate', 'Lato', system-ui, sans-serif; font-weight: 700; font-style: normal; }
+
+
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Thin.woff2') format('woff2');
+            font-weight: 100;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-ThinItalic.woff2') format('woff2');
+            font-weight: 100;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-LightItalic.woff2') format('woff2');
+            font-weight: 300;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Regular.woff2') format('woff2'),
+                 url('/assets/fonts/Lato-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-BoldItalic.woff2') format('woff2');
+            font-weight: 700;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('/assets/fonts/Lato-BlackItalic.woff2') format('woff2');
+            font-weight: 900;
+            font-style: italic;
+            font-display: swap;
+        }
+        
+        body { 
+            font-family: 'Lato', system-ui, sans-serif; 
+            background-color: #0b0d11; 
+            color: white; 
+            margin: 0; 
+            padding: 0; 
+            position: relative;
+        }
+
+        .animate-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* used by the flower garden (/assets/garden.js) */
+        @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+        /* see-through boxes, so the flowers show behind them */
+        /* frosted glass: heavy blur turns the flowers behind into soft colour, so text stays readable */
+        body main .glass-box { background: rgba(22,24,30,.5); -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+            border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 32px rgba(0,0,0,.35); }
+        /* tiles inside a box sit on the frost already: a light tint, no second blur */
+        body main .glass-box .glass-box { background: rgba(255,255,255,.05); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: rgba(255,255,255,.08); }
+        /* a faint dim behind the title, edges faded so no box is visible */
+        #hero-title { width: fit-content; margin-inline: auto; padding: 0 .15em; background: rgba(11,12,15,.4); box-shadow: 0 0 24px 14px rgba(11,12,15,.4); border-radius: 1rem; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+        /* one short fade on load. It sits on the boxes themselves: on a parent it would stop the blur */
+        @keyframes pageIn { from { opacity: 0; } }
+        main h1, main .glass-box:not(.glass-box .glass-box) { animation: pageIn .5s ease-out both; }
+        @media (prefers-reduced-motion: reduce) { main h1, main .glass-box { animation: none; } }
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body main .glass-box { background: rgba(14,15,18,.92); } }
+
+        .glass-box {
+            background: rgba(18, 18, 18, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes vinyl-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-vinyl {
+            animation: vinyl-spin 8s linear infinite;
+        }
+
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+<style>
+    body main #one-box .part { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body main #one-box > #hero-title { margin: 0 auto; padding: 1.25rem .5rem 0; background: none; box-shadow: none; text-shadow: none; text-align: center; }
+    #head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-items: center; padding: .25rem 1.25rem 1.25rem; }
+    #head-sub { grid-column: 1 / -1; justify-self: center; margin-bottom: 1.25rem; }
+    #head-pic { grid-row: 2; width: 7.5rem; height: 7.5rem; }
+    #head-lead { grid-column: 1 / -1; margin-top: 1.1rem; }
+    /* wide screens: the same corners as the About page, title top right and picture beside the name */
+    @media (min-width: 1280px) {
+        body main #one-box { position: relative; }
+        body main #one-box > #hero-title { position: absolute; top: 18px; right: 22px; margin: 0; padding: 0; }
+        #head { column-gap: 12px; align-items: start; padding: 42px 36px 20px; grid-template-rows: auto 1fr; }
+        #head-pic { grid-row: 1 / 3; width: 160px; height: 160px; }
+        #head-name { padding-top: 38px; }
+        #head-lead { grid-column: 2; grid-row: 2; margin-top: 12px; }
+        #head-sub { position: absolute; top: 90px; right: 22px; margin: 0; }
+    }
+    #legal-content h2 { font-family: 'Syncopate', 'Lato', sans-serif; font-weight: 700; text-transform: uppercase; }
+    footer a.done { text-decoration: none; }
+    @media (hover: none) {
+        footer .done > span { grid-area: auto; opacity: 1; }
+        footer .done > span:last-child { margin-top: .5rem; font-size: 11px; color: #a1a1aa; }
+    }
+</style>
+</head>
+<body data-still-garden class="flex flex-col min-h-screen w-full overflow-x-hidden selection:bg-blue-500/20 relative">
+    <main class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 w-full flex-grow flex flex-col justify-start pt-3 sm:pt-4 pb-6">
+        <div id="one-box" class="glass-box rounded-[1.5rem]">
+            <h1 id="hero-title" class="text-[clamp(1.75rem,8.5vw,3rem)] sm:text-5xl md:text-6xl font-display uppercase text-white leading-tight tracking-normal whitespace-nowrap">Legal</h1>
+            <div id="head">
+                <a id="head-sub" href="/about-me/" class="font-display uppercase text-white whitespace-nowrap">About Me</a>
+                <div id="head-pic" class="rounded-full overflow-hidden border border-white/10 bg-black/40">
+                    <img src="/assets/pfps/second-pfp-03102026.webp" alt="Profile" class="w-full h-full object-cover">
+                </div>
+                <div id="head-name">
+                    <p class="text-[1.75rem] sm:text-[2rem] font-display uppercase text-white leading-tight">Nick</p>
+                    <a href="mailto:mail@txao.eu" class="inline-block py-2 text-sm text-zinc-400 hover:text-white">mail@txao.eu</a>
+                </div>
+                <div id="head-lead" class="text-sm text-zinc-300 font-medium leading-relaxed max-w-[555px]">
+                    <p id="legal-desc"></p>
+                </div>
+            </div>
+            <div class="px-5 sm:px-9 pt-4 pb-2 text-sm text-zinc-300 leading-relaxed break-words">
+                <p id="legal-intro" class="max-w-prose pb-8 border-b border-white/10"></p>
+                <div id="legal-content" class="pt-8 lg:columns-2 lg:gap-16"></div>
+            </div>
+            <footer class="glass-box part rounded-[1.2rem] p-6 sm:p-8 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-4">
+                <button onclick="toggleLang()" id="lang-indicator" aria-label="Switch language" class="row-start-2 sm:row-start-1 sm:col-start-1 justify-self-start p-2 -m-2 hover:scale-105 active:scale-95 transition-all duration-200"></button>
+                <!-- the question turns into the way home on hover; both sit in the same grid cell so nothing shifts -->
+                <a href="/about-me/" class="done group col-span-2 sm:col-span-1 row-start-1 sm:col-start-2 justify-self-center grid justify-items-center py-2 font-display uppercase text-white text-lg whitespace-nowrap">
+                    <span id="done-title" class="[grid-area:1/1] transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">Done reading?</span>
+                    <span class="[grid-area:1/1] transition-opacity opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">&larr; <span id="done-btn">Back to About Me</span></span>
+                </a>
+                <a href="/legal/" class="row-start-2 sm:row-start-1 sm:col-start-3 justify-self-end py-2 text-zinc-400 hover:text-white text-[10px] sm:text-xs font-black italic tracking-widest uppercase transition-colors select-none">
+                    © <span id="year">2026</span> — @der_46er
+                </a>
+            </footer>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 w-full bg-[#0b0d11]/95 backdrop-blur-xl border-t border-white/10 p-4 sm:p-6 z-[200] flex flex-col sm:flex-row justify-between items-center gap-4 animate-in">
+        <div class="text-xs sm:text-sm text-zinc-300 max-w-3xl font-medium leading-relaxed">
+            <p id="cookie-text"></p>
+        </div>
+        <div class="flex gap-3 flex-shrink-0 w-full sm:w-auto">
+            <button onclick="handleCookie('denied')" id="cookie-decline" class="flex-1 sm:flex-none px-6 py-3 rounded-xl font-bold text-xs text-zinc-500 hover:text-white hover:bg-white/5 border border-white/10 transition-colors uppercase tracking-widest"></button>
+            <button onclick="handleCookie('granted')" id="cookie-accept" class="flex-1 sm:flex-none px-6 py-3 rounded-xl font-bold text-xs bg-white text-black hover:bg-zinc-200 transition-colors uppercase tracking-widest shadow-lg"></button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const translations = {
+    "en": {
+        "flag": "/assets/flags/united-kingdom-flag.webp",
+        "alt": "UK Flag",
+        "title": "Legal",
+        "desc": "Pictures, artwork, logos and fonts on the About Me page",
+        "intro": "This notice covers only thataustrianone.eu/about-me/. The <a class=\"underline\" href=\"/legal/\">general legal notice and privacy policy</a> also apply. Operator: Niklas Außerwöger, Linz, Austria, <a class=\"underline\" href=\"mailto:mail@txao.eu\">mail@txao.eu</a>.",
+        "sections": [
+            [
+                "Photos",
+                "The gallery photos and the profile picture are © Niklas Außerwöger. Please do not copy, edit or republish them without permission. The camera captions in the photos name Xiaomi and Leica, which are trademarks of their owners. If you are shown in a photo and want it removed, write to me."
+            ],
+            [
+                "Album covers and songs",
+                "Cover artwork, song titles and artist names belong to the respective artists, labels and rights holders. The covers are shown only to identify songs I like, with links to the artists on Spotify. I claim no rights to them, they are not offered for download or reuse, and this page is not affiliated with or endorsed by the artists, their labels or Spotify.<br><br>I Wish You Sweet Dreams: DVRST<br>Falling Stars: DVRST, polnalyubvi<br>Interference: IY, DVRST<br>herons: ONDA ANDAR<br>one way ticket: ONDA ANDAR<br>SOLO: elox1m<br>Катюха: whitek3d<br><br>The cover of the song playing right now is loaded from Spotify, and previews play in Spotify’s own embedded player."
+            ],
+            [
+                "Boykisser mini-game",
+                "The hidden mini-game is an unofficial, free fan feature. The Boykisser character was created by the artist Mauzymice. The text pictures in the game are based on artwork of the character; all rights remain with the respective creators. It is not affiliated with or endorsed by them."
+            ],
+            [
+                "Names, logos and brands",
+                "TXAO and the TXAO logo are my own marks. Discord, YouTube, X, Telegram, Proton, Spotify and the other product, software and hardware names and logos on the page belong to their owners. They are used only to link to profiles or to say what I use, and do not mean any endorsement."
+            ],
+            [
+                "Fonts",
+                "Lato: © 2010-2014 tyPoland Lukasz Dziedzic, <a class=\"underline\" href=\"/assets/fonts/Lato-OFL.txt\">SIL Open Font License 1.1</a><br>JetBrains Mono: © 2020 The JetBrains Mono Project Authors, <a class=\"underline\" href=\"/assets/fonts/JetBrainsMono-OFL.txt\">SIL Open Font License 1.1</a><br>Orbitron: © 2018 The Orbitron Project Authors, <a class=\"underline\" href=\"/assets/fonts/Orbitron-OFL.txt\">SIL Open Font License 1.1</a><br>Syncopate: Astigmatic, <a class=\"underline\" href=\"/assets/fonts/Syncopate-LICENSE.txt\">Apache License 2.0</a>"
+            ],
+            [
+                "Software and services",
+                "Styling uses Tailwind CSS (MIT License). The Discord status and current song come from the Lanyard service. What these services receive is described in the <a class=\"underline\" href=\"/legal/\">privacy policy</a>."
+            ],
+            [
+                "Rights holders",
+                "If something here is yours and should be credited differently or removed, write to <a class=\"underline\" href=\"mailto:mail@txao.eu\">mail@txao.eu</a>. I will remove or correct it promptly."
+            ]
+        ],
+        "sub": "About Me",
+        "done": "Done reading?",
+        "back": "Back to About Me",
+        "lead": "What on the About Me page belongs to whom.",
+        "cookieText": "We use cookies and Google Analytics to improve our website and analyze traffic. Do you accept the use of cookies?",
+        "cookieDecline": "Decline",
+        "cookieAccept": "Accept"
+    },
+    "de": {
+        "flag": "/assets/flags/austria-flag.webp",
+        "alt": "Austria Flag",
+        "title": "Rechtliches",
+        "desc": "Fotos, Kunstwerke, Logos und Schriften auf der About-Me-Seite",
+        "intro": "Diese Hinweise gelten nur für thataustrianone.eu/about-me/. Zusätzlich gelten das <a class=\"underline\" href=\"/legal/\">allgemeine Impressum und die Datenschutzerklärung</a>. Betreiber: Niklas Außerwöger, Linz, Österreich, <a class=\"underline\" href=\"mailto:mail@txao.eu\">mail@txao.eu</a>.",
+        "sections": [
+            [
+                "Fotos",
+                "Die Galeriefotos und das Profilbild sind © Niklas Außerwöger. Bitte nicht ohne Erlaubnis kopieren, bearbeiten oder weiterveröffentlichen. Die Kamerazeilen in den Fotos nennen Xiaomi und Leica, Marken ihrer jeweiligen Inhaber. Wer auf einem Foto zu sehen ist und es entfernt haben möchte, kann mir schreiben."
+            ],
+            [
+                "Albumcover und Songs",
+                "Coverbilder, Songtitel und Künstlernamen gehören den jeweiligen Künstlern, Labels und Rechteinhabern. Die Cover werden nur gezeigt, um Songs zu kennzeichnen, die ich mag, mit Links zu den Künstlern auf Spotify. Ich beanspruche keine Rechte daran, sie werden nicht zum Herunterladen oder Weiterverwenden angeboten, und die Seite steht in keiner Verbindung zu den Künstlern, ihren Labels oder Spotify.<br><br>I Wish You Sweet Dreams: DVRST<br>Falling Stars: DVRST, polnalyubvi<br>Interference: IY, DVRST<br>herons: ONDA ANDAR<br>one way ticket: ONDA ANDAR<br>SOLO: elox1m<br>Катюха: whitek3d<br><br>Das Cover des gerade laufenden Songs wird von Spotify geladen, Hörproben laufen im eingebetteten Spotify-Player."
+            ],
+            [
+                "Boykisser-Minispiel",
+                "Das versteckte Minispiel ist ein inoffizielles, kostenloses Fan-Feature. Die Figur Boykisser wurde von der Künstlerperson Mauzymice geschaffen. Die Textbilder im Spiel beruhen auf Kunstwerken der Figur; alle Rechte verbleiben bei den jeweiligen Urhebern. Es besteht keine Verbindung zu ihnen."
+            ],
+            [
+                "Namen, Logos und Marken",
+                "TXAO und das TXAO-Logo sind meine eigenen Zeichen. Discord, YouTube, X, Telegram, Proton, Spotify und die übrigen Produkt-, Software- und Hardwarenamen und Logos auf der Seite gehören ihren Inhabern. Sie dienen nur zum Verlinken von Profilen oder zur Angabe, was ich verwende, und bedeuten keine Unterstützung durch diese."
+            ],
+            [
+                "Schriften",
+                "Lato: © 2010-2014 tyPoland Lukasz Dziedzic, <a class=\"underline\" href=\"/assets/fonts/Lato-OFL.txt\">SIL Open Font License 1.1</a><br>JetBrains Mono: © 2020 The JetBrains Mono Project Authors, <a class=\"underline\" href=\"/assets/fonts/JetBrainsMono-OFL.txt\">SIL Open Font License 1.1</a><br>Orbitron: © 2018 The Orbitron Project Authors, <a class=\"underline\" href=\"/assets/fonts/Orbitron-OFL.txt\">SIL Open Font License 1.1</a><br>Syncopate: Astigmatic, <a class=\"underline\" href=\"/assets/fonts/Syncopate-LICENSE.txt\">Apache License 2.0</a>"
+            ],
+            [
+                "Software und Dienste",
+                "Das Layout nutzt Tailwind CSS (MIT-Lizenz). Discord-Status und aktueller Song kommen vom Dienst Lanyard. Was diese Dienste erhalten, steht in der <a class=\"underline\" href=\"/legal/\">Datenschutzerklärung</a>."
+            ],
+            [
+                "Rechteinhaber",
+                "Wenn etwas hier von dir stammt und anders genannt oder entfernt werden soll, schreib an <a class=\"underline\" href=\"mailto:mail@txao.eu\">mail@txao.eu</a>. Ich entferne oder korrigiere es umgehend."
+            ]
+        ],
+        "sub": "About Me",
+        "done": "Fertig gelesen?",
+        "back": "Zurück zu About Me",
+        "lead": "Was auf der About-Me-Seite wem gehört.",
+        "cookieText": "Wir verwenden Cookies und Google Analytics, um unsere Website zu verbessern und den Traffic zu analysieren. Stimmst du der Nutzung zu?",
+        "cookieDecline": "Ablehnen",
+        "cookieAccept": "Akzeptieren"
+    }
+};
+
+        let currentLang = localStorage.getItem('siteLang') || 'en';
+        function render() {
+            const t = translations[currentLang], set = (id, text) => document.getElementById(id).textContent = text;
+            document.documentElement.lang = currentLang;
+            set('hero-title', t.title); set('head-sub', t.sub); set('legal-desc', t.lead);
+            set('done-title', t.done); set('done-btn', t.back);
+            set('cookie-text', t.cookieText); set('cookie-decline', t.cookieDecline); set('cookie-accept', t.cookieAccept);
+            document.getElementById('legal-intro').innerHTML = t.intro;
+            document.getElementById('legal-content').innerHTML = t.sections.map(([title, body]) => `
+                <section class="break-inside-avoid pb-8">
+                    <h2 class="text-white text-sm mb-2">${title}</h2>
+                    <p class="max-w-prose">${body}</p>
+                </section>`).join('');
+            const img = document.createElement('img');
+            img.src = t.flag;
+            img.alt = t.alt;
+            img.className = 'w-7 h-auto rounded-md shadow-md opacity-80 hover:opacity-100';
+            document.getElementById('lang-indicator').replaceChildren(img);
+        }
+        window.toggleLang = () => {
+            currentLang = currentLang === 'en' ? 'de' : 'en';
+            localStorage.setItem('siteLang', currentLang);
+            render();
+        };
+
+        const cookieBanner = document.getElementById('cookie-banner');
+        const cookieConsent = localStorage.getItem('siteCookieConsent');
+
+        function injectGA() {
+            if (document.getElementById('ga-script')) return;
+            const script1 = document.createElement('script');
+            script1.id = 'ga-script';
+            script1.async = true;
+            script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-0WHX0WMFTC';
+            document.head.appendChild(script1);
+
+            const script2 = document.createElement('script');
+            script2.innerHTML = `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-0WHX0WMFTC');
+            `;
+            document.head.appendChild(script2);
+        }
+
+        if (!cookieConsent) {
+            cookieBanner.classList.remove('hidden');
+        } else if (cookieConsent === 'granted') {
+            injectGA();
+        }
+
+        window.handleCookie = (status) => {
+            localStorage.setItem('siteCookieConsent', status);
+            cookieBanner.classList.add('opacity-0', 'translate-y-full');
+            setTimeout(() => cookieBanner.classList.add('hidden'), 400);
+            if (status === 'granted') injectGA();
+        };
+
+        render();
+    </script>
+    <script src="/assets/garden.js?v=2"></script>
+</body>
+</html>
